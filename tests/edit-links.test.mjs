@@ -71,6 +71,7 @@ for (const [slug, sourcePath] of [
   ["runtime-and-safety", "docs/runtime-and-safety.md"],
   ["development", "docs/development.md"],
   ["versioning-and-releases", "docs/versioning-and-releases.md"],
+  ["build-updates", "docs/build-updates.md"],
   ["release-notes", "CHANGELOG.md"],
 ]) {
   const route = `analytics-for-astro/${slug ? `${slug}/` : ""}`;

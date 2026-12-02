@@ -6,16 +6,16 @@ editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/version
 
 ## Current availability
 
-The stable release is `@codeworkslabs/astro-analytics@0.1.0`. Install it in your
+The stable release is `@codeworkslabs/astro-analytics@0.2.0`. Install it in your
 site with:
 
 ```sh
-npm install --save-exact @codeworkslabs/astro-analytics@0.1.0
+npm install --save-exact @codeworkslabs/astro-analytics@0.2.0
 ```
 
 The npm `latest` tag points to the stable release. Pinning the exact version
 and committing your lockfile makes later builds reproducible. The
-[GitHub release](https://github.com/CodeWorksLabs/astro-analytics/releases/tag/v0.1.0)
+[GitHub release](https://github.com/CodeWorksLabs/astro-analytics/releases/tag/v0.2.0)
 also provides the package tarball and its checksum. See
 [Getting started](/analytics-for-astro/getting-started/) for the complete setup.
 
@@ -25,7 +25,7 @@ also provides the package tarball and its checksum. See
 | --- | --- |
 | Node.js | 22.18.0 or later, also meeting your Astro version's requirements |
 | Astro | `>=7.3.2 <8` |
-| Starlight, when used | `>=0.41.11 <0.43` |
+| Starlight, when used | `>=0.41.11 <0.44` |
 | Umami tracker, when used | 3.2.0 or later |
 
 Starlight is not required for plain Astro sites. Accepted ranges describe what
@@ -47,7 +47,7 @@ the package version.
 ## Upgrade an existing installation
 
 1. Read the [release notes](/analytics-for-astro/release-notes/).
-2. Run `npm install --save-exact @codeworkslabs/astro-analytics@0.1.0` in your site.
+2. Run `npm install --save-exact @codeworkslabs/astro-analytics@0.2.0` in your site.
 3. If replacing a vendored alpha or release candidate, keep its rollback copy
    and remove the obsolete tarball only after checking for other references.
 4. Commit the updated package and lock files together.
@@ -72,14 +72,14 @@ you qualified, with an explicit distribution tag and access level.
 For a stable release, first inspect a dry run:
 
 ```sh
-npm publish ./codeworkslabs-astro-analytics-0.1.0.tgz --dry-run --tag latest --access public --ignore-scripts --registry=https://registry.npmjs.org/
+npm publish ./codeworkslabs-astro-analytics-0.2.0.tgz --dry-run --tag latest --access public --ignore-scripts --registry=https://registry.npmjs.org/
 ```
 
 Confirm the package name, version, included files, checksum, **tag latest** and
 **public access**, then publish those same bytes:
 
 ```sh
-npm publish ./codeworkslabs-astro-analytics-0.1.0.tgz --tag latest --access public --ignore-scripts --registry=https://registry.npmjs.org/
+npm publish ./codeworkslabs-astro-analytics-0.2.0.tgz --tag latest --access public --ignore-scripts --registry=https://registry.npmjs.org/
 ```
 
 For a release candidate, use its exact prerelease version and `--tag rc` in both
@@ -88,6 +88,6 @@ tag explicitly rather than relying on a default.
 
 After publication, compare the registry's package integrity with the qualified
 tarball, confirm the distribution tags, and test a clean registry installation.
-For 0.1.0, `latest` must point to `0.1.0`; the older `rc` tag can continue to
+For 0.2.0, `latest` must point to `0.2.0`; the older `rc` tag can continue to
 identify RC.1. Publish the matching GitHub Release and update the documentation
 from the released source commit before rolling the package out to sites.

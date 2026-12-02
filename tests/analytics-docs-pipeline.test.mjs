@@ -89,11 +89,11 @@ test("verifier rejects extra, missing, tampered, reordered, mismatched, and malf
   ));
 });
 
-test("fixture contains exactly the eleven generated files claimed by the manifest", async () => {
+test("fixture contains exactly the twelve generated files claimed by the manifest", async () => {
   const manifest = JSON.parse(await readFile(path.join(siteRoot, manifestName), "utf8"));
   const names = (await readdir(path.join(siteRoot, generatedDirectory))).sort();
   const claimed = manifest.files.map(({ path: filePath }) => path.basename(filePath)).sort();
-  assert.equal(names.length, 11);
+  assert.equal(names.length, 12);
   assert.deepEqual(names, claimed);
 });
 
@@ -109,6 +109,7 @@ test("every generated page declares its canonical upstream Edit page URL", async
     ["runtime-and-safety.md", "docs/runtime-and-safety.md"],
     ["development.md", "docs/development.md"],
     ["versioning-and-releases.md", "docs/versioning-and-releases.md"],
+    ["build-updates.md", "docs/build-updates.md"],
     ["release-notes.md", "CHANGELOG.md"],
   ]) {
     const page = await readFile(path.join(siteRoot, generatedDirectory, filename), "utf8");
@@ -145,5 +146,6 @@ test("published links retain task-guide anchors and source-relative routes", () 
   assert.equal(rewriteLinks("[Install](getting-started.md#1-install-the-package)"), "[Install](/analytics-for-astro/getting-started/#1-install-the-package)");
   assert.equal(rewriteLinks("[Versions](docs/versioning-and-releases.md)"), "[Versions](/analytics-for-astro/versioning-and-releases/)");
   assert.equal(rewriteLinks("[Changes](../CHANGELOG.md#earlier-alpha-development)"), "[Changes](/analytics-for-astro/release-notes/#earlier-alpha-development)");
+  assert.equal(rewriteLinks("[Build](build-updates.md)"), "[Build](/analytics-for-astro/build-updates/)");
   assert.equal(rewriteLinks("[External](https://example.com/guide.md#intro)"), "[External](https://example.com/guide.md#intro)");
 });

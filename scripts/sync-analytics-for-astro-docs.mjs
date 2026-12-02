@@ -4,9 +4,9 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { rewriteLinks } from "./analytics-docs-links.mjs";
 
-const sourceRef = "0f1a4f5ac5e567c37a7ac2fcd8c82ce08dc6a9d6";
-const expectedCommit = "0f1a4f5ac5e567c37a7ac2fcd8c82ce08dc6a9d6";
-const expectedVersion = "0.1.0";
+const sourceRef = "4ec87326317e46cd8e1b0f5059762f1336f8ca00";
+const expectedCommit = "4ec87326317e46cd8e1b0f5059762f1336f8ca00";
+const expectedVersion = "0.2.0";
 const editBaseUrl = "https://github.com/CodeWorksLabs/astro-analytics/edit/main/";
 const rootArgument = process.argv[2] === "--root" ? process.argv[3] : undefined;
 if (process.argv[2] === "--root" && !rootArgument) throw new Error("Verification root is required.");
@@ -24,6 +24,7 @@ const expectedPagePaths = [
   "src/content/docs/analytics-for-astro/runtime-and-safety.md",
   "src/content/docs/analytics-for-astro/development.md",
   "src/content/docs/analytics-for-astro/versioning-and-releases.md",
+  "src/content/docs/analytics-for-astro/build-updates.md",
   "src/content/docs/analytics-for-astro/release-notes.md",
 ];
 const expectedSourcePaths = [
@@ -37,6 +38,7 @@ const expectedSourcePaths = [
   "docs/runtime-and-safety.md",
   "docs/development.md",
   "docs/versioning-and-releases.md",
+  "docs/build-updates.md",
   "CHANGELOG.md",
 ];
 const targetRoot = join(siteRoot, "src", "content", "docs", "analytics-for-astro");
@@ -174,6 +176,13 @@ const pages = [
     sourceTitle: "Versioning and releases",
     title: "Versions and availability",
     description: "Check package availability, supported versions and upgrade steps.",
+  },
+  {
+    source: "docs/build-updates.md",
+    target: "build-updates.md",
+    sourceTitle: "Keep Analytics current with builds",
+    title: "Build updates",
+    description: "Refresh stable Analytics, check compatibility and reproduce a saved lockfile.",
   },
   {
     source: "CHANGELOG.md",

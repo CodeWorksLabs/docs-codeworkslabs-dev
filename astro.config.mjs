@@ -107,6 +107,7 @@ export default defineConfig({
                 { label: "Pageviews and privacy", slug: "analytics-for-astro/runtime-and-safety" },
                 { label: "Contributing and testing", slug: "analytics-for-astro/development" },
                 { label: "Versions and availability", slug: "analytics-for-astro/versioning-and-releases" },
+                { label: "Build updates", slug: "analytics-for-astro/build-updates" },
                 { label: "Release notes", slug: "analytics-for-astro/release-notes" },
               ],
             },

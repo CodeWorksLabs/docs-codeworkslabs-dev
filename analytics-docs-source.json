@@ -1,8 +1,8 @@
 {
   "repository": "CodeWorksLabs/astro-analytics",
-  "ref": "0f1a4f5ac5e567c37a7ac2fcd8c82ce08dc6a9d6",
-  "commit": "0f1a4f5ac5e567c37a7ac2fcd8c82ce08dc6a9d6",
-  "version": "0.1.0",
+  "ref": "4ec87326317e46cd8e1b0f5059762f1336f8ca00",
+  "commit": "4ec87326317e46cd8e1b0f5059762f1336f8ca00",
+  "version": "0.2.0",
   "files": [
     {
       "path": "src/content/docs/analytics-for-astro/index.md",
@@ -10,7 +10,7 @@
     },
     {
       "path": "src/content/docs/analytics-for-astro/getting-started.md",
-      "sha256": "917060705e12328a9a88e3858ec69ef6021ad84f0899b751d6d89e44b1340262"
+      "sha256": "ba3645e7e2b5f2b97729a39334857928d830406d10cb1ab0cb73d21e479e9378"
     },
     {
       "path": "src/content/docs/analytics-for-astro/configuration.md",
@@ -30,23 +30,27 @@
     },
     {
       "path": "src/content/docs/analytics-for-astro/starlight.md",
-      "sha256": "ce9166d6aec816756f3619ac894a0a453f6bd54f73561d3fa9ea1cc7fed9975b"
+      "sha256": "9a25e0d054176ed23cbeae930a18dccc5cfad60da7c18214ce4e58e5eebac871"
     },
     {
       "path": "src/content/docs/analytics-for-astro/runtime-and-safety.md",
-      "sha256": "bd549b2f26c71a93084456fda4a39b9149e77842c2cdcd74233a77e9a43cd535"
+      "sha256": "41e17ec691496fec0fac39265d72f3040a25f59bca9cd61fc31bb7ebaaca270c"
     },
     {
       "path": "src/content/docs/analytics-for-astro/development.md",
-      "sha256": "49ff714926a49aad9f10d262fa35703cf48688a77db23ae507f7ed8ee4f23bd4"
+      "sha256": "47a7b9a1f2f78bef203ef2390cc327bcbe0c3640bebe429e465de8ad33945698"
     },
     {
       "path": "src/content/docs/analytics-for-astro/versioning-and-releases.md",
-      "sha256": "b561ddd785d9e843782ea32ff55d43a4a932509ba728dd76417cfb6587fffa46"
+      "sha256": "8e5f47860042c24a5e68e2b86580d3fc11880f45808f64cae13235e26d471a03"
+    },
+    {
+      "path": "src/content/docs/analytics-for-astro/build-updates.md",
+      "sha256": "7a8ebcfe8f5e9983ddf5244125727ee00052deb472598719c939445bb5a9e913"
     },
     {
       "path": "src/content/docs/analytics-for-astro/release-notes.md",
-      "sha256": "8140b0b76b3b933124d76c6185d9e2702e76d8dd57833e9a6c4bc48dc871f8a8"
+      "sha256": "8fc3c1293b1a6b9bab8e1c4724aa28509925d5a139b062be443ca1c0386aa873"
     }
   ]
 }
