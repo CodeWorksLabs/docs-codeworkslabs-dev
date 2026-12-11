@@ -3,6 +3,27 @@ title: "Testing record"
 description: "Exact compatibility, automated, and manual evidence for Brand Navigation."
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/source/testing-record.md
 ---
+## RC6 candidate verification — December 10, 2026
+
+Candidate [`82d1482`](https://github.com/CodeWorksLabs/brand-navigation/commit/82d14828622cf4b1e1d6a610e5891b73b5b4edef) is not a published release. CI used PR merge `a8c714f096b91b98aed7dd09fc64864e8a440e84`, whose tree matches the candidate (`9d21ed96bf979f9cb2cde4222782907ddde6d8ab`).
+
+[Configuration CI](https://github.com/CodeWorksLabs/brand-navigation/actions/runs/48708465901) passed 54 tests, with zero failures or skips, including the 21-file JavaScript lint-coverage guard. [Discourse Theme CI](https://github.com/CodeWorksLabs/brand-navigation/actions/runs/48708466246) passed shared lint and all four backend jobs. Results by target:
+
+| Discourse target | Exact Core revision | Frontend tests | System examples |
+| --- | --- | --- | --- |
+| 2026.7.7 ESR | `78d7551ae8add99c89768afbc8b351eb34219d14` | 50 passed; 0 failed/skipped | 53 passed; 0 failed |
+| 2026.10.3 | `4a0be3c2fd043ce0fe43330fb0139ab723ab2781` | 50 passed; 0 failed/skipped | 53 passed; 0 failed |
+| 2026.11.0 | `d452f325649fb2daae49cdc103180b10a3bd0f14` | 50 passed; 0 failed/skipped | 53 passed; 0 failed |
+| Development latest | `9abc6a4b3175be0d139adefa9d9218a6d39f729d` | 50 passed; 0 failed/skipped | 42 passed; 0 failed |
+
+Four conditional jobs were skipped; they are not counted as passes. The reusable workflow is pinned to `08c8935f9f3925b04488fbfc87635d0bc6048985`. Earlier candidate failures remain in their [initial](https://github.com/CodeWorksLabs/brand-navigation/actions/runs/48637711339) and [follow-up](https://github.com/CodeWorksLabs/brand-navigation/actions/runs/48707083988) runs.
+
+| Forum | Discourse version | Update branch | Installed revision | Updater status |
+| --- | --- | --- | --- | --- |
+| DiscussionBridge sandbox | `2026.10.0-latest+142` (`acf8e70129`) | `codex/rc6-social-icon-colors` | `82d1482` | Installed/remote match; 0 behind; no error |
+
+The sandbox check verified RC5 upgrade settings retention, new parent/child Brand defaults, and selected normal/hover/focus icon colors in the component preview. This is scoped evidence, not full release acceptance, native-phone or screen-reader coverage, or a completed rollback check. **E01 remains unresolved.** The earlier testing effort remains closed; its execution-process issue is unchanged.
+
 ## Seven-forum installation follow-up — October 22, 2026
 
 Discourse versions were read from all seven administrator dashboards on October 22.

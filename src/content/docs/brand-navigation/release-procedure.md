@@ -121,7 +121,7 @@ Before completing a release sequence:
    exact candidate. Confirm lint commands cover the full intended source and
    test file inventory, including scripts, rather than relying on the job name
    or exit status alone. Record commands, coverage, failures and skipped checks.
-3. Execute the manual acceptance matrix in `TESTING.md`.
+3. Execute the manual acceptance matrix in [Testing and acceptance](/brand-navigation/source/testing-record/).
 4. Verify migration and rollback on a staging site or separate component copy.
    A different parent theme or Preview alone does not isolate shared code,
    settings or enabled state from live themes using the same component.
@@ -131,7 +131,7 @@ Before completing a release sequence:
    which languages are bundled. Treat additional locale files as reviewed
    release content.
 7. Confirm the README thanks and product-inspiration credit remain accurate and
-   `docs/ATTRIBUTION.md` identifies any copied or adapted code precisely. Complete
+   [Attribution](/brand-navigation/source/attribution/) identifies any copied or adapted code precisely. Complete
    the [source and license checks before release](/brand-navigation/source/provenance/#source-and-license-checks-before-release).
 8. Confirm no secrets, site-specific hosts in executable defaults, special
    DiscussionBridge logic, official badges, Discourse logos, or official-status
@@ -151,11 +151,11 @@ Keep the README, administrator guide, changelog, release notes,
 [public documentation](https://docs.codeworkslabs.dev/brand-navigation/)
 consistent with the shipped release. Screenshots, installation instructions,
 compatibility claims and known limitations must describe the actual release.
-Website documentation is published separately from component releases.
+Website documentation is published separately from component releases. Support is provided only through official CodeWorksLabs channels; Meta is an announcement channel.
 
-Use [Brand Navigation Support](https://forum.codeworkslabs.dev/c/brand-navigation/support/7)
+Use [Brand Navigation Support](https://forum.codeworkslabs.dev/c/47)
 for installation and configuration help,
-[Feature Requests](https://forum.codeworkslabs.dev/c/brand-navigation/feature-requests/8)
+[Feature Requests](https://forum.codeworkslabs.dev/c/8)
 for proposals, and the [Roadmap](https://forum.codeworkslabs.dev/t/brand-navigation-roadmap/14)
 for planned work and status. Use
 [GitHub Issues](https://github.com/CodeWorksLabs/brand-navigation/issues) for

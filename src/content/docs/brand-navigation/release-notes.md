@@ -4,6 +4,16 @@ description: What's new in Brand Navigation RC5 and earlier releases.
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/release-notes.md
 ---
 
+## v1.0.0-rc.6 — In preparation
+
+RC6 is not yet published; RC5 remains the current published prerelease.
+
+- **Individual icon colors:** choose Theme, Social brand color or Custom independently for normal and hover/focus states in the navigation bar and Discourse header.
+- **Appearance controls:** use per-icon color pickers or direct six-digit hex entry.
+- **Existing configurations:** upgrades and older bundle imports preserve Theme colors; new items default to recognized social-brand colors.
+
+See [known issues](/brand-navigation/known-issues/) for outstanding limitations.
+
 ## v1.0.0-rc.5 — 2026-10-22
 
 RC5 was published on 2026-10-22 as a GitHub prerelease.

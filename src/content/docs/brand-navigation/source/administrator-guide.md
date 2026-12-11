@@ -653,6 +653,22 @@ verified. Back up your settings and test on a separate component copy or staging
 site; older code may not accept your current settings. Keep the working component
 and settings backup until recovery is confirmed.
 
+## Individual icon colors (RC6)
+
+In **Appearance → Individual icon colors**, choose a color source separately for **Normal** and **Hover/focus** on each configured icon, including submenu icons and Discourse-header links.
+
+- **Theme** follows the component’s existing colors.
+- **Social brand color** uses a recognized brand swatch; other icons fall back to Theme.
+- **Custom** accepts a six-digit hex color, entered directly or selected with the color picker.
+
+Select **Save icon colors** to apply these changes, or **Discard icon-color edits** to abandon them. Save navigation-item edits before changing icon colors; if navigation changes while color edits are pending, discard those edits and start again.
+
+New items default to Social brand color for both states. Upgrading existing items and importing older bundles preserves their previous Theme appearance. Normal and hover/focus remain independent choices. Per-item colors override the shared icon colors; link text, backgrounds and submenu carets keep their existing styling. Brand and custom colors stay fixed across light and dark palettes.
+
+Recognized brands are Bluesky, Discord, Facebook, GitHub, Instagram, Mastodon, Reddit, Twitch, X and YouTube. Other icons can use Theme or Custom.
+
+The navigation-item and submenu-item schemas use `icon_color_mode` and `icon_hover_color_mode` (`theme`, `brand`, `custom`), plus `icon_color` and `icon_hover_color` (blank or six-digit hex). Custom mode requires a valid color. These are item fields, not global settings.
+
 ## Troubleshooting
 
 ### Nothing appears
@@ -688,9 +704,9 @@ and color scheme before adding parent-theme overrides.
 
 ### Report a problem
 
-Start with [Brand Navigation Support](https://forum.codeworkslabs.dev/c/brand-navigation/support/7)
+Start with [Brand Navigation Support](https://forum.codeworkslabs.dev/c/47)
 for installation questions and configuration help. Share ideas in
-[Feature Requests](https://forum.codeworkslabs.dev/c/brand-navigation/feature-requests/8)
+[Feature Requests](https://forum.codeworkslabs.dev/c/8)
 and check the [Roadmap](https://forum.codeworkslabs.dev/t/brand-navigation-roadmap/14)
 for proposed work and its status. Use
 [GitHub Issues](https://github.com/CodeWorksLabs/brand-navigation/issues) for

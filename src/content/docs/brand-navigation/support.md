@@ -6,7 +6,9 @@ editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/c
 
 ## Need help?
 
-Ask questions, get setup help and share your configuration in [Brand Navigation Support](https://forum.codeworkslabs.dev/c/brand-navigation/support/7).
+Ask questions, get setup help and share your configuration in [Brand Navigation Support](https://forum.codeworkslabs.dev/c/47).
+
+Support is provided through the CodeWorksLabs Forum and GitHub Issues. The Discourse Meta topic is for product announcements. For guide discussions, use [Documentation](https://forum.codeworkslabs.dev/c/46).
 
 These guides may also help:
 
@@ -18,7 +20,7 @@ Use [GitHub Issues](https://github.com/CodeWorksLabs/brand-navigation/issues) fo
 
 ## Suggest a feature
 
-Share ideas in [Brand Navigation Feature Requests](https://forum.codeworkslabs.dev/c/brand-navigation/feature-requests/8). Check the [Brand Navigation Roadmap](https://forum.codeworkslabs.dev/t/brand-navigation-roadmap/14) for proposed work and its status.
+Share ideas in [Brand Navigation Feature Requests](https://forum.codeworkslabs.dev/c/8). Check the [Brand Navigation Roadmap](https://forum.codeworkslabs.dev/t/brand-navigation-roadmap/14) for proposed work and its status.
 
 ## Report a bug
 

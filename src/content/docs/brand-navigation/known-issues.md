@@ -4,7 +4,13 @@ description: "Recorded issues, verification limits and unresolved behavior."
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/known-issues.md
 ---
 
-## Current disposition — October 22, 2026
+## RC6 candidate status — December 10, 2026
+
+Candidate [`82d1482`](https://github.com/CodeWorksLabs/brand-navigation/commit/82d14828622cf4b1e1d6a610e5891b73b5b4edef) passed the existing Configuration and Discourse Theme workflows. All four frontend lanes passed 50 tests, including the seven previously failing administrator checks after their fixtures were aligned with native observable settings. See the [current testing record](/brand-navigation/source/testing-record/#rc6-candidate-verification--december-10-2026).
+
+**E01 remains unresolved.** This cycle does not establish full release acceptance or a completed rollback check. The earlier testing effort remains closed, and its unresolved execution-process issue is unchanged. RC6 is not yet published.
+
+## October 22, 2026 disposition
 
 The lengthy process failed to produce a clear overall answer. That is a
 testing-process failure, not evidence of more product bugs.
@@ -43,8 +49,10 @@ the following seven failures:
 | additional color controls save and reset without changing header sizes             | empty string → `#ABCDEF`                                    |
 | older component copies expose and save only settings they define                   | `1` → `5`                                                   |
 
-These failed checks remain unresolved. The logs do not establish their root
-cause or seven new product bugs.
+These are the historical RC5 failures. The same seven checks pass in the RC6
+candidate after correction of their non-notifying test fixtures; the current
+results are recorded above. The RC5 run remains failed, and does not establish
+seven product bugs.
 They also do not erase the earlier scoped browser results. Exact Core
 identities and the initial lint-failing run are retained in
 [TESTING.md](/brand-navigation/source/testing-record/#october-22-rc5-github-ci). E01 remains separately

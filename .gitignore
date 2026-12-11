@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 .wrangler/
+.discourse-docs-preview/
 
 # Local secrets and environment overrides
 .dev.vars

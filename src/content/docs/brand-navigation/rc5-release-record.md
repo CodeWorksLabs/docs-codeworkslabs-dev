@@ -154,5 +154,5 @@ published tag/release remains unchanged. No stable-release acceptance is claimed
 ## Support
 
 For installation and configuration help, use
-[Brand Navigation Support](https://forum.codeworkslabs.dev/c/brand-navigation/support/7).
+[Brand Navigation Support](https://forum.codeworkslabs.dev/c/47).
 Report security issues privately using the [security policy](/brand-navigation/source/security-policy/).

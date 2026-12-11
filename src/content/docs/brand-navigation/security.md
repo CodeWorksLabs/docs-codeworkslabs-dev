@@ -24,9 +24,9 @@ Do not open a public forum topic or GitHub issue for a vulnerability that has no
 disclosed safely. CodeWorksLabs will confirm receipt, assess the report, and
 coordinate remediation and disclosure with the reporter as appropriate.
 
-Use [Brand Navigation Support](https://forum.codeworkslabs.dev/c/brand-navigation/support/7)
+Use [Brand Navigation Support](https://forum.codeworkslabs.dev/c/47)
 for setup and configuration questions, and
-[Feature Requests](https://forum.codeworkslabs.dev/c/brand-navigation/feature-requests/8)
+[Feature Requests](https://forum.codeworkslabs.dev/c/8)
 for ideas. Use [GitHub Issues](https://github.com/CodeWorksLabs/brand-navigation/issues)
 for non-sensitive bugs, compatibility reports and documentation corrections.
 

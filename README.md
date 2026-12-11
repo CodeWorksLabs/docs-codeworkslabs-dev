@@ -31,26 +31,51 @@ The landing page edits `docs/README.md`; release notes edit `CHANGELOG.md`.
 Imported content remains pinned to the manifest's release commit; Edit page
 targets the maintained branch so changes can be proposed for the next release.
 
-## Brand Navigation mirror
+## Public documentation ownership
+
+The one-way forum publisher is documented in [DISCOURSE_DOCS_SYNC.md](DISCOURSE_DOCS_SYNC.md).
+Forum publication is explicitly controlled separately from ordinary site builds.
+
+Each document has one editable source. Published or generated copies are not
+independent authoring locations.
+
+- **Brand Navigation:** maintain public guides in this repository under
+  `src/content/docs/brand-navigation/`, including the formerly imported source
+  records. Their pinned source notices record historical provenance.
+- **Analytics for Astro:** maintain the product's `docs/` guides and
+  `CHANGELOG.md` in `CodeWorksLabs/astro-analytics`. This site's exported pages
+  remain commit-pinned generated copies; use their upstream Edit page links.
+- **Site-owned pages:** maintain the homepage, landing and trial pages here.
+
+Normal builds use this repository's self-contained committed inputs. Product
+updates do not authorize fetching newer documentation during a build. Retain
+the existing approval and release boundaries. Public-doc ownership does not
+enable Discourse publication or change product/account behavior.
+
+## Brand Navigation maintained guides and import provenance
 
 The nine Brand Navigation source-record pages and their colocated
 `source/brand-navigation-docs-source.json` manifest are committed,
 self-contained build inputs.
-`npm run build` verifies their exact member set, hashes, repository/commit
-identity, and embedded provenance entirely offline; it never refreshes them.
+The manifest records `maintenanceMode: docs-repository`: these pages are edited
+here, not regenerated from the product repository. Historical source/import
+hashes record their origin, not their current content or the current product
+release. `npm run build` verifies the member set, manifest identity, Edit page
+links and embedded provenance entirely offline; it never refreshes them and does
+not require maintained page bodies to match historical import hashes.
 
-After Brand Navigation ownership admits an exact source commit, a maintainer may
-prepare a coherent refresh with:
+The legacy import-candidate command remains available for exceptional, separately
+authorized source-reconciliation work, not routine releases or forum publication:
 
 ```sh
 npm run sync:brand-navigation -- <exact-lowercase-40-character-commit>
 ```
 
-The refresh accepts no moving ref or fallback. It produces a verified advisory
-candidate without changing the tracked files. Applying its manifest and all
-nine generated pages is a separate, explicitly authorized Git change; after
-application, run `npm run verify:brand-navigation` and commit them together.
-Refreshing does not authorize application or deployment.
+The command accepts no moving ref or fallback. It produces an advisory import
+candidate without changing tracked files. Do not apply that candidate over
+maintained guides: any re-import requires Phil's explicit, separately scoped
+authorization and reconciliation of existing authored content. Product release
+work does not authorize re-import, application, Git changes or deployment.
 It proves the exact GitHub commit object, rejects an identically named branch or
 tag and any redirect/repository mismatch, and limits each source to 2 MiB and
 the complete refresh to 8 MiB.
@@ -58,8 +83,8 @@ The command writes a complete, verified, transaction-unique advisory candidate
 under the operating-system temporary directory and prints its path. It never
 changes the tracked mirror or Git. Concurrent runs have disjoint output. If a
 run is interrupted, delete only that run's isolated candidate or rerun it; the
-tracked committed estate remains authoritative. Applying a candidate is a
-separate, explicitly authorized Git change followed by offline verification.
+tracked docs-repository pages remain authoritative. This historical import tool
+is not the GitHub-to-Discourse publisher; forum synchronization is separate.
 
 ## Rights
 

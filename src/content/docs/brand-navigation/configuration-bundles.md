@@ -32,6 +32,10 @@ The importer checks the complete bundle before sending the settings in one Disco
 
 Bundles include your navigation and appearance settings, including menus, links, visibility rules, colors and sizes. They do **not** transfer uploaded logos, theme attachments, credentials or the component's enabled state. The source theme's ID/name and the export date are reference information, not settings applied to the destination.
 
+## Individual icon colors (RC6)
+
+Bundles include each item’s normal and hover/focus color sources and custom hex values. Older bundles without these fields retain Theme colors when imported into RC6. Update an older destination component before importing a bundle containing individual icon-color fields. The bundle format remains version 1.
+
 ## File limits
 
 Exports are limited to **1,000,000 bytes**, and serialized navigation data must remain within Discourse’s **524,288-byte** per-object setting limit. An export that would exceed either matching import boundary is refused.

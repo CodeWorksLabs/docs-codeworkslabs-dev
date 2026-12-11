@@ -52,7 +52,7 @@ If the import response was interrupted, reload the component settings and inspec
 
 ## Ask for help
 
-Start with [Brand Navigation community Support](https://forum.codeworkslabs.dev/c/brand-navigation/support/7) for setup help or troubleshooting. The [administrator reference](/brand-navigation/source/administrator-guide/#troubleshooting) has more detail.
+Start with [Brand Navigation community Support](https://forum.codeworkslabs.dev/c/47) for setup help or troubleshooting. The [administrator reference](/brand-navigation/source/administrator-guide/#troubleshooting) has more detail.
 
 When reporting a problem, include your component version or commit, Discourse version, active theme, browser/device, sign-in state, expected result and steps to reproduce. Share only settings or console output with sensitive information removed.
 

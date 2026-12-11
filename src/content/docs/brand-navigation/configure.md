@@ -67,6 +67,20 @@ All eleven color settings have pickers: navigation-bar background and text/icons
 
 Both methods change the same saved colors. A blank field or an unchecked **Custom** row uses the default. **Inherit all** immediately clears and saves all eleven color overrides; it does not reset sizes. Colors accept a leading `#` or no `#` and are included when you [export a settings backup](../configuration-bundles/).
 
+## Individual icon colors (RC6)
+
+In **Appearance → Individual icon colors**, choose a color source separately for **Normal** and **Hover/focus** on each configured icon, including submenu icons and Discourse-header links.
+
+- **Theme** follows the component’s existing colors.
+- **Social brand color** uses a recognized brand swatch; other icons fall back to Theme.
+- **Custom** accepts a six-digit hex color, entered directly or selected with the color picker.
+
+Select **Save icon colors** to apply these changes, or **Discard icon-color edits** to abandon them. Save navigation-item edits before changing icon colors; if navigation changes while color edits are pending, discard those edits and start again.
+
+New items default to Social brand color for both states. Upgrading existing items and importing older bundles preserves their previous Theme appearance. Normal and hover/focus remain independent choices. Per-item colors override the shared icon colors; link text, backgrounds and submenu carets keep their existing styling. Brand and custom colors stay fixed across light and dark palettes.
+
+Recognized brands are Bluesky, Discord, Facebook, GitHub, Instagram, Mastodon, Reddit, Twitch, X and YouTube. Other icons can use Theme or Custom.
+
 ## Discourse header links and icons
 
 For a `site_header` item, choose its **Site-header presentation**:

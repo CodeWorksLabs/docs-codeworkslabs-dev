@@ -4,7 +4,7 @@ description: Who maintains Brand Navigation, its license, and the projects that 
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/attribution-and-license.md
 ---
 
-Brand Navigation is maintained by CodeWorksLabs as an independent Discourse theme component; it is not an official Discourse product. For questions and setup help, visit [Brand Navigation Support](https://forum.codeworkslabs.dev/c/brand-navigation/support/7). Report bugs through [GitHub Issues](https://github.com/CodeWorksLabs/brand-navigation/issues).
+Brand Navigation is maintained by CodeWorksLabs as an independent Discourse theme component; it is not an official Discourse product. For questions and setup help, visit [Brand Navigation Support](https://forum.codeworkslabs.dev/c/47). Report bugs through [GitHub Issues](https://github.com/CodeWorksLabs/brand-navigation/issues).
 
 ## License
 

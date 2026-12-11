@@ -10,6 +10,9 @@
     "verify:brand-navigation": "node scripts/verify-brand-navigation-docs.mjs",
     "test:brand-navigation": "node --test tests/brand-navigation-docs-pipeline.test.mjs",
     "test:edit-links": "node --test tests/edit-links.test.mjs",
+    "test:discourse-docs": "node --test tests/discourse-docs-sync.test.mjs",
+    "test:dependency-compat": "node --test tests/docs-dependency-compat.test.mjs",
+    "docs:forum": "node scripts/publish-discourse-docs.mjs",
     "dev": "astro dev",
     "check": "astro check",
     "prebuild": "npm run verify:brand-navigation",
@@ -26,11 +29,12 @@
   "devDependencies": {
     "@astrojs/check": "0.9.6",
     "typescript": "5.9.3",
-    "wrangler": "4.152.0"
+    "wrangler": "4.173.1"
   },
   "overrides": {
     "miniflare": {
-      "undici": "7.30.1"
-    }
+      "undici": "8.13.1"
+    },
+    "css-what": "8.1.0"
   }
 }

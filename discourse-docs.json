@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "repository": "CodeWorksLabs/docs-codeworkslabs-dev",
+  "docsOrigin": "https://docs.codeworkslabs.dev",
+  "forumOrigin": "https://forum.codeworkslabs.dev",
+  "maxPostCharacters": 100000,
+  "collections": [
+    {
+      "id": "brand-navigation",
+      "categoryId": 46,
+      "titlePrefix": "Brand Navigation",
+      "documents": [
+        { "id": "overview", "path": "brand-navigation/index.md", "title": "Overview" },
+        { "id": "preview", "path": "brand-navigation/preview.md" },
+        { "id": "install", "path": "brand-navigation/install.md" },
+        { "id": "configure", "path": "brand-navigation/configure.md" },
+        { "id": "configuration-bundles", "path": "brand-navigation/configuration-bundles.md" },
+        { "id": "updates", "path": "brand-navigation/updates-and-compatibility.md" },
+        { "id": "migration", "path": "brand-navigation/migration-and-rollback.md" },
+        { "id": "troubleshooting", "path": "brand-navigation/troubleshooting.md" },
+        { "id": "support", "path": "brand-navigation/support.md" },
+        { "id": "release-notes", "path": "brand-navigation/release-notes.md" },
+        { "id": "security", "path": "brand-navigation/security.md" },
+        { "id": "attribution-license", "path": "brand-navigation/attribution-and-license.md" },
+        { "id": "known-issues", "path": "brand-navigation/known-issues.md" },
+        { "id": "release-procedure", "path": "brand-navigation/release-procedure.md" },
+        { "id": "rc5-record", "path": "brand-navigation/rc5-release-record.md" },
+        { "id": "administrator-guide", "path": "brand-navigation/source/administrator-guide.md" },
+        { "id": "product-scope", "path": "brand-navigation/source/product-scope.md" },
+        { "id": "architecture", "path": "brand-navigation/source/architecture.md" },
+        { "id": "testing-record", "path": "brand-navigation/source/testing-record.md" },
+        { "id": "migration-record", "path": "brand-navigation/source/migration-record.md" },
+        { "id": "complete-changelog", "path": "brand-navigation/source/complete-changelog.md" },
+        { "id": "attribution-record", "path": "brand-navigation/source/attribution.md" },
+        { "id": "provenance", "path": "brand-navigation/source/provenance.md" },
+        { "id": "security-policy", "path": "brand-navigation/source/security-policy.md" }
+      ]
+    }
+  ]
+}

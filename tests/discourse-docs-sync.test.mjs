@@ -1,0 +1,150 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { apiClient, applyPlan, buildEdition, decide, hash, inspectReceipt, parseGuide, planEdition,
+  renderBody, requireCommit, uploadImages, validateConfig } from "../scripts/discourse-docs-lib.mjs";
+
+const origin = "https://forum.codeworkslabs.dev";
+const canonical = "https://docs.codeworkslabs.dev/brand-navigation/install/";
+function document(article = "A guide", title = "Brand Navigation — Installation") {
+  const payload = `${article}\n`, externalId = "cwl-docs-brand-navigation-install";
+  const contentHash = hash(JSON.stringify({ title, article }));
+  return { externalId, categoryId: 46, title, contentHash, oversized: false,
+    raw: `${payload}\n<!-- cwl-docs-sync ${JSON.stringify({ id: externalId, title, contentHash, rawHash: hash(payload) })} -->\n` };
+}
+function remote(doc) { return { topicId: 100, postId: 200, postNumber: 1, categoryId: 46, title: doc.title, raw: doc.raw }; }
+function memoryApi(initial = null) {
+  let stored = initial;
+  const writes = [];
+  return { writes, get state() { return stored; }, async api(method, endpoint, body) {
+    if (method === "GET" && endpoint.startsWith("/t/external_id/")) return stored ? { id: stored.topicId, category_id: stored.categoryId,
+      title: stored.title, post_stream: { posts: [{ id: stored.postId, post_number: 1 }] } } : null;
+    if (method === "GET" && endpoint.startsWith("/t/")) return { id: stored.topicId, category_id: stored.categoryId, title: stored.title,
+      post_stream: { posts: [{ id: stored.postId, topic_id: stored.topicId, post_number: 1, raw: stored.raw }] } };
+    writes.push({ method, endpoint, body });
+    if (method === "POST") stored = { topicId: 100, postId: 200, postNumber: 1, categoryId: body.category, title: body.title, raw: body.raw };
+    else if (method === "PUT") stored = { ...stored, title: body.title, raw: body.post.raw };
+    else throw new Error("Unexpected write");
+    return {};
+  } };
+}
+
+test("frontmatter title is extracted, never published", () => {
+  assert.deepEqual(parseGuide('---\ntitle: "Guide"\neditUrl: ignored\n---\n\nBody\n'), { title: "Guide", body: "Body" });
+  assert.throws(() => parseGuide("---\ntitle: A\ntitle: B\n---\nBody"), /duplicate/u);
+  assert.throws(() => parseGuide("---\ntitle: A\ndraft: true\n---\nBody"), /draft/u);
+});
+test("relative links, rooted images, reference links resolve to the docs site", () => {
+  const body = '[Configure](../configure/#colors) ![Image](/images/a.png)\n[ref]: ../support/\n[Here](#section)';
+  const rendered = renderBody(body, canonical);
+  assert.match(rendered, /https:\/\/docs.codeworkslabs.dev\/brand-navigation\/configure\/#colors/u);
+  assert.match(rendered, /https:\/\/docs.codeworkslabs.dev\/images\/a.png/u);
+  assert.match(rendered, /\[ref\]: https:\/\/docs.codeworkslabs.dev\/brand-navigation\/support\//u);
+  assert.match(rendered, /\[Here\]\(#section\)/u);
+});
+test("fenced and inline code examples are unchanged", () => {
+  const code = '```md\n[Example](../not-a-link/)\n<Component />\n```\nUse `<Thing />` and `[x](../literal/)`.';
+  assert.equal(renderBody(code, canonical), code);
+  assert.throws(() => renderBody('```md\nunclosed', canonical), /Unclosed/u);
+});
+test("screenshot layout becomes a linked Markdown image", () => {
+  const body = '<div style="display: flex;">\n  <figure>\n    <a href="/images/full.png">\n      <img src="/images/full.png" alt="Settings" width="400" />\n    </a>\n    <figcaption>Settings panel</figcaption>\n  </figure>\n</div>';
+  const rendered = renderBody(body, canonical);
+  assert.match(rendered, /\[!\[Settings\]\(https:\/\/docs.codeworkslabs.dev\/images\/full.png\)\]\(https:\/\/docs.codeworkslabs.dev\/images\/full.png\)/u);
+  assert.match(rendered, /\*Settings panel\*/u);
+  assert.doesNotMatch(rendered, /^ {4,}\[!\[/mu);
+  assert.doesNotMatch(rendered, /<(?:div|img|figure|a)\b/u);
+});
+test("unsupported MDX/HTML and unsafe destinations fail visibly", () => {
+  for (const body of ['<Card title="x" />', '<script>bad</script>', ':::note\nNote\n:::', '[bad](javascript:alert)']) assert.throws(() => renderBody(body, canonical));
+});
+test("commit and target configuration do not accept moving refs or other forums", () => {
+  assert.throws(() => requireCommit("main"));
+  assert.throws(() => apiClient({ origin: "https://example.com" }));
+  assert.throws(() => validateConfig({ schemaVersion: 1 }));
+});
+test("new, unchanged and updated docs retain stable identity", () => {
+  const before = document(), after = document("Changed guide");
+  assert.equal(decide(before, null).action, "create");
+  assert.equal(decide(before, remote(before)).action, "unchanged");
+  assert.equal(decide(after, remote(before)).action, "update");
+});
+test("manual raw/title/category changes and unowned posts block publication", () => {
+  const doc = document(), state = remote(doc);
+  for (const changed of [{ ...state, raw: "Handwritten" }, { ...state, raw: state.raw.replace("A guide", "Forum edit") },
+    { ...state, title: "Renamed" }, { ...state, categoryId: 47 }, { ...state, postNumber: 2 }]) assert.equal(decide(doc, changed).action, "conflict");
+  assert.equal(inspectReceipt(doc.raw).id, doc.externalId);
+});
+test("oversized articles are not silently truncated or split", () => {
+  assert.equal(decide({ ...document(), oversized: true }, null).action, "conflict");
+});
+test("pinned images use native uploads without changing click-through links or source identity", async () => {
+  const url = "https://docs.codeworkslabs.dev/images/a.png", bytes = Buffer.from("image fixture");
+  const doc = document(`[![Settings](${url})](${url})`);
+  doc.images = [{ url, path: "public/images/a.png", sha256: hash(bytes) }];
+  let uploads = 0;
+  const api = async (method, endpoint, form) => {
+    assert.equal(method, "POST"); assert.equal(endpoint, "/uploads.json");
+    assert.ok(form instanceof FormData); uploads++;
+    return { short_url: "upload://abc123.png" };
+  };
+  const cache = new Map();
+  const raw = await uploadImages(doc, api, async () => bytes, cache);
+  assert.match(raw, /!\[Settings\]\(upload:\/\/abc123.png\)/u);
+  assert.ok(raw.includes(`](${url})`));
+  assert.equal(inspectReceipt(raw).contentHash, doc.contentHash);
+  await uploadImages(doc, api, async () => bytes, cache);
+  assert.equal(uploads, 1);
+  await assert.rejects(uploadImages(doc, api, async () => Buffer.from("changed"), new Map()), /pinned/u);
+});
+test("dry-run planning performs GET only", async () => {
+  const store = memoryApi();
+  const plan = await planEdition({ preview: true, sourceCommit: null, documents: [document()] }, store.api);
+  assert.equal(plan.rows[0].action, "create");
+  assert.deepEqual(store.writes, []);
+  await assert.rejects(applyPlan(plan, store.api), /Preview/u);
+});
+test("create, repeat, update use first posts without touching replies or deletions", async () => {
+  const store = memoryApi(), edition = { preview: false, sourceCommit: "a".repeat(40), documents: [document()] };
+  await applyPlan(await planEdition(edition, store.api), store.api);
+  assert.equal(store.writes.length, 1);
+  assert.equal(store.writes[0].body.external_id, edition.documents[0].externalId);
+  const repeated = await planEdition(edition, store.api);
+  assert.equal(repeated.rows[0].action, "unchanged");
+  await applyPlan(repeated, store.api);
+  assert.equal(store.writes.length, 1);
+  edition.documents = [document("Updated")];
+  await applyPlan(await planEdition(edition, store.api), store.api);
+  assert.equal(store.writes[1].endpoint, "/posts/200.json");
+  assert.equal(store.writes[1].body.post.original_text, store.writes[0].body.raw);
+  assert.match(store.writes[1].body.post.edit_reason, /Synced from/u);
+  assert.ok(store.writes.every((write) => ["POST", "PUT"].includes(write.method)));
+});
+test("concurrent forum edits stop an approved plan before writing", async () => {
+  const first = document(), changed = document("Changed"), store = memoryApi(remote(first));
+  const plan = await planEdition({ preview: false, sourceCommit: "a".repeat(40), documents: [changed] }, store.api);
+  store.state.raw = "Someone edited it";
+  await assert.rejects(applyPlan(plan, store.api), /Forum changed/u);
+  assert.deepEqual(store.writes, []);
+});
+test("API auth is never forwarded to a different origin", async () => {
+  let calls = 0;
+  const api = apiClient({ origin, apiKey: "fixture-key", username: "fixture-user", fetchImpl: async () => {
+    calls++; return new Response(null, { status: 302, headers: { location: "https://elsewhere.invalid/" } });
+  } });
+  await assert.rejects(api("GET", "/t/external_id/example.json"), /cross-origin/u);
+  assert.equal(calls, 1);
+});
+test("403/429 are not treated as missing topics or retried writes", async () => {
+  for (const status of [403, 429]) {
+    let calls = 0;
+    const api = apiClient({ origin, fetchImpl: async () => { calls++; return new Response("private diagnostic", { status }); } });
+    await assert.rejects(api("POST", "/posts.json", { raw: "test" }), new RegExp(`HTTP ${status}`));
+    assert.equal(calls, 1);
+  }
+});
+test("all allowlisted working-copy guides can be exported without changing source", async () => {
+  const edition = await buildEdition({ root: process.cwd(), preview: true });
+  assert.equal(edition.documents.length, 24);
+  assert.equal(new Set(edition.documents.map((doc) => doc.externalId)).size, 24);
+  assert.ok(edition.documents.every((doc) => doc.categoryId === 46 && doc.sourceCommit === "WORKING-COPY-PREVIEW"));
+});
