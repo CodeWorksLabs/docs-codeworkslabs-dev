@@ -1,6 +1,10 @@
 name: Publish approved docs to Discourse
 
 on:
+  workflow_run:
+    workflows: [Verify]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:
     inputs:
       docs_revision:
@@ -21,29 +25,43 @@ concurrency:
 
 jobs:
   plan:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     outputs:
       fingerprint: ${{ steps.plan.outputs.fingerprint }}
+      revision: ${{ steps.edition.outputs.revision }}
     steps:
-      - name: Validate operator-supplied edition and deployment attestation
+      - name: Validate exact docs revision and deployment target
+        id: edition
         env:
-          DOCS_REVISION: ${{ inputs.docs_revision }}
-          DEPLOYED_REVISION: ${{ inputs.deployed_docs_revision }}
+          DOCS_REVISION: ${{ github.event.workflow_run.head_sha || inputs.docs_revision }}
+          DEPLOYED_REVISION: ${{ github.event.workflow_run.head_sha || inputs.deployed_docs_revision }}
         run: |
           [[ "$DOCS_REVISION" =~ ^[a-f0-9]{40}$ ]]
           [[ "$DEPLOYED_REVISION" == "$DOCS_REVISION" ]]
+          echo "revision=$DOCS_REVISION" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.docs_revision }}
+          ref: ${{ steps.edition.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24.19.0
       - run: node --test tests/discourse-docs-sync.test.mjs
+      - name: Confirm that exact clean docs edition is live
+        env:
+          DOCS_REVISION: ${{ steps.edition.outputs.revision }}
+        run: node scripts/wait-for-docs-edition.mjs "$DOCS_REVISION"
       - name: Read-only remote publication plan
         id: plan
         env:
-          DOCS_REVISION: ${{ inputs.docs_revision }}
+          DOCS_REVISION: ${{ steps.edition.outputs.revision }}
         run: |
           node scripts/publish-discourse-docs.mjs --revision "$DOCS_REVISION" --remote --output "$RUNNER_TEMP/docs-sync-plan"
           node --input-type=module -e 'import fs from "node:fs"; const plan=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/docs-sync-plan/plan.json","utf8")); fs.appendFileSync(process.env.GITHUB_OUTPUT,"fingerprint="+plan.fingerprint+"\n");'
@@ -51,23 +69,27 @@ jobs:
   publish:
     needs: plan
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # Configure this environment's reviewers and scoped secrets before enabling
     # publication. Merely naming it here does not create an approval policy.
     environment: discourse-docs
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ inputs.docs_revision }}
+          ref: ${{ needs.plan.outputs.revision }}
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
           node-version: 24.19.0
       - name: Apply that exact plan with readback
         env:
-          DOCS_REVISION: ${{ inputs.docs_revision }}
-          DEPLOYED_REVISION: ${{ inputs.deployed_docs_revision }}
+          DOCS_REVISION: ${{ needs.plan.outputs.revision }}
+          DEPLOYED_REVISION: ${{ needs.plan.outputs.revision }}
           PLAN_SHA256: ${{ needs.plan.outputs.fingerprint }}
           CWL_DOCS_DISCOURSE_API_KEY: ${{ secrets.CWL_DOCS_DISCOURSE_API_KEY }}
           CWL_DOCS_DISCOURSE_API_USERNAME: ${{ secrets.CWL_DOCS_DISCOURSE_API_USERNAME }}
         run: |
           node scripts/publish-discourse-docs.mjs --revision "$DOCS_REVISION" --remote --apply --deployed-revision "$DEPLOYED_REVISION" --plan-sha256 "$PLAN_SHA256" --output "$RUNNER_TEMP/docs-sync-publication"
+      - name: Record public topic identities in the run summary
+        run: |
+          node --input-type=module -e 'import fs from "node:fs";const r=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/docs-sync-publication/publication-receipts.json","utf8"));const lines=["## CWL documentation publication","","Source: `"+r.sourceCommit+"`","",...r.receipts.map(p=>"- "+p.action+": ["+p.externalId+"](https://forum.codeworkslabs.dev/t/"+p.topicId+") — first post "+p.postId)];if(!r.receipts.length)lines.push("No changes needed.");fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,lines.join("\n")+"\n");'

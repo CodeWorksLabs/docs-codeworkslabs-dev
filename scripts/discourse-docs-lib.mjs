@@ -247,6 +247,7 @@ export async function fetchRemote(api, document) {
   const topic = await api("GET", `/t/external_id/${document.externalId}.json`);
   if (!topic) return null;
   if (!Number.isSafeInteger(topic.id)) throw new Error("Topic lookup returned no topic identity.");
+  if (topic.category_id !== document.categoryId) throw new Error("External ID is outside the mapped public documentation category; no raw content read.");
   const detailed = await api("GET", `/t/${topic.id}.json?include_raw=true`);
   const first = detailed?.post_stream?.posts?.find((post) => post.post_number === 1);
   if (!Number.isSafeInteger(topic.id) || !Number.isSafeInteger(first?.id)) throw new Error("Topic lookup returned no first-post identity.");
@@ -280,8 +281,18 @@ export async function applyPlan(plan, api, { readAsset = async () => { throw new
       edit_reason: "Synced from github.com/CodeWorksLabs/docs-codeworkslabs-dev" }, title: document.title });
     else throw new Error("Unexpected plan action.");
     const observed = await fetchRemote(api, document);
-    if (!observed || observed.raw !== publishedRaw || observed.title !== document.title || observed.categoryId !== document.categoryId) throw new Error("Published guide readback did not match; stop and investigate.");
+    if (!observed || observed.raw.trimEnd() !== publishedRaw.trimEnd() || observed.title !== document.title || observed.categoryId !== document.categoryId) throw new Error("Published guide readback did not match; stop and investigate.");
     receipts.push({ externalId: document.externalId, action, topicId: observed.topicId, postId: observed.postId });
   }
   return receipts;
+}
+
+export async function assertDeployedEdition(revision, { fetchImpl = fetch } = {}) {
+  requireCommit(revision);
+  const response = await fetchImpl(`https://docs.codeworkslabs.dev/.well-known/cwl-docs-edition.json?revision=${revision}`,
+    { redirect: "error", cache: "no-store", signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error(`Docs deployment receipt unavailable (HTTP ${response.status}).`);
+  const receipt = await response.json();
+  if (receipt.generator !== "cwl-docs-build-v1" || receipt.revision !== revision || receipt.clean !== true) throw new Error("The exact clean docs edition is not confirmed live.");
+  return receipt;
 }

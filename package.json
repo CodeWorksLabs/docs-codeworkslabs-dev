@@ -17,6 +17,7 @@
     "check": "astro check",
     "prebuild": "npm run verify:brand-navigation",
     "build": "astro build",
+    "postbuild": "node scripts/write-docs-edition.mjs",
     "preview": "astro preview",
     "deploy:dry-run": "wrangler deploy --dry-run --config wrangler.jsonc",
     "deploy": "wrangler deploy --config wrangler.jsonc --strict"

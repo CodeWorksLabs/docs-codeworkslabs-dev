@@ -85,8 +85,9 @@ npm run docs:forum -- --revision <docs-commit> --remote
 
 Inspect `plan.json` and the rendered guide previews. Resolve conflicts. Confirm
 the category, creations/updates, source edition and its actual docs deployment.
-The `--deployed-revision` argument is an operator attestation, not independent
-proof of deployment. Then use the exact plan fingerprint:
+The `--deployed-revision` argument selects the expected deployment. Applying also
+fetches the public build receipt at `/.well-known/cwl-docs-edition.json` and requires
+that exact revision from a clean source checkout. Then use the exact plan fingerprint:
 
 ```sh
 npm run docs:forum -- --revision <docs-commit> --remote --apply --deployed-revision <same-docs-commit> --plan-sha256 <plan-fingerprint>
@@ -121,15 +122,20 @@ tests and a read-only remote plan do not establish that live behavior.
 ## Automation boundary
 
 Ordinary builds never contact or modify the forum. After the initial pilot and
-credential setup, `.github/workflows/publish-discourse-docs.yml` offers a manual
-dispatch for the exact approved/deployed docs commit. Its first job makes a
-public read-only plan; the second recomputes and applies that same fingerprint.
+credential setup, `.github/workflows/publish-discourse-docs.yml` runs after
+successful Verify for a main-branch push in this repository. It selects that
+exact revision and waits for its clean deployed receipt. A manual dispatch is
+also available. Its first job makes a
+public read-only plan after confirming the deployed build receipt; the second
+recomputes and applies that same fingerprint. The `postbuild` step writes that
+receipt into `dist/.well-known/` with the Git revision and clean-checkout status.
 Configure the `discourse-docs` GitHub environment's reviewers and dedicated
 secrets first: naming an environment in YAML does not itself establish approval
 rules. Dispatch is a separate action after the approved docs edition is deployed.
 
 Do not infer deployment from a successful build or pull a moving product branch.
-The dispatch inputs are operator attestation, not provider evidence. Record the
-docs deployment separately. No unattended schedule or post-deployment trigger
-is enabled by this local preparation. A later deployment hook must carry the
-exact deployed docs revision and retain the same publication boundaries.
+The dispatch inputs select the expected edition; the live receipt is checked
+independently before writes. Record the docs deployment separately. The protected
+environment still requires human approval before forum writes. No timed schedule,
+PR/fork publication, or moving product-branch import is enabled. Phil explicitly
+authorized this ongoing post-deployment sync with approval on December 10, 2026.

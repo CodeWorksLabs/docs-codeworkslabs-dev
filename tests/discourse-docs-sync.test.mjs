@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { apiClient, applyPlan, buildEdition, decide, hash, inspectReceipt, parseGuide, planEdition,
+import { apiClient, applyPlan, assertDeployedEdition, buildEdition, decide, fetchRemote, hash, inspectReceipt, parseGuide, planEdition,
   renderBody, requireCommit, uploadImages, validateConfig } from "../scripts/discourse-docs-lib.mjs";
 
 const origin = "https://forum.codeworkslabs.dev";
@@ -12,7 +12,7 @@ function document(article = "A guide", title = "Brand Navigation — Installatio
     raw: `${payload}\n<!-- cwl-docs-sync ${JSON.stringify({ id: externalId, title, contentHash, rawHash: hash(payload) })} -->\n` };
 }
 function remote(doc) { return { topicId: 100, postId: 200, postNumber: 1, categoryId: 46, title: doc.title, raw: doc.raw }; }
-function memoryApi(initial = null) {
+function memoryApi(initial = null, trimStoredRaw = false) {
   let stored = initial;
   const writes = [];
   return { writes, get state() { return stored; }, async api(method, endpoint, body) {
@@ -24,6 +24,7 @@ function memoryApi(initial = null) {
     if (method === "POST") stored = { topicId: 100, postId: 200, postNumber: 1, categoryId: body.category, title: body.title, raw: body.raw };
     else if (method === "PUT") stored = { ...stored, title: body.title, raw: body.post.raw };
     else throw new Error("Unexpected write");
+    if (trimStoredRaw) stored.raw = stored.raw.trimEnd();
     return {};
   } };
 }
@@ -125,6 +126,25 @@ test("concurrent forum edits stop an approved plan before writing", async () => 
   store.state.raw = "Someone edited it";
   await assert.rejects(applyPlan(plan, store.api), /Forum changed/u);
   assert.deepEqual(store.writes, []);
+});
+test("Discourse terminal-newline normalization preserves readback and an unchanged repeat", async () => {
+  const store = memoryApi(null, true), edition = { preview: false, sourceCommit: "a".repeat(40), documents: [document()] };
+  await applyPlan(await planEdition(edition, store.api), store.api);
+  assert.equal(inspectReceipt(store.state.raw).contentHash, edition.documents[0].contentHash);
+  assert.equal((await planEdition(edition, store.api)).rows[0].action, "unchanged");
+});
+test("only the exact clean deployed edition can authorize publication", async () => {
+  const revision = "a".repeat(40);
+  const receipt = { generator: "cwl-docs-build-v1", revision, clean: true };
+  const mocked = (value) => ({ fetchImpl: async () => Response.json(value) });
+  assert.equal((await assertDeployedEdition(revision, mocked(receipt))).revision, revision);
+  await assert.rejects(assertDeployedEdition(revision, mocked({ ...receipt, revision: "b".repeat(40) })), /not confirmed/u);
+  await assert.rejects(assertDeployedEdition(revision, mocked({ ...receipt, clean: false })), /not confirmed/u);
+});
+test("an external-ID collision outside the public docs category is rejected before reading raw content", async () => {
+  let calls = 0;
+  await assert.rejects(fetchRemote(async () => { calls++; return { id: 100, category_id: 99 }; }, document()), /outside the mapped/u);
+  assert.equal(calls, 1);
 });
 test("API auth is never forwarded to a different origin", async () => {
   let calls = 0;

@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { apiClient, applyPlan, buildEdition, git, gitBytes, hash, planEdition, requireCommit } from "./discourse-docs-lib.mjs";
+import { apiClient, applyPlan, assertDeployedEdition, buildEdition, git, gitBytes, hash, planEdition, requireCommit } from "./discourse-docs-lib.mjs";
 
 async function main() {
   const args = process.argv.slice(2), options = {};
@@ -27,6 +27,7 @@ async function main() {
       // hash-object uses Git's clean filters, including the repository's line endings.
       if (git(root, ["rev-parse", `${options.revision}:${file}`]) !== current || !pinned) throw new Error("Publisher/config must exactly match the approved committed edition.");
     }
+    await assertDeployedEdition(options.revision);
   }
   const edition = await buildEdition({ root, revision: options.revision, preview, collectionId: options.collection });
   if (options.document) {

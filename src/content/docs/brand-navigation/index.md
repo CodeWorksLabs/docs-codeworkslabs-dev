@@ -6,6 +6,8 @@ editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/c
 
 Give your Discourse forum its own identity and a clear way to get around. Brand Navigation adds your logo or name, useful links and dropdown menus in a bar above or below the forum header.
 
+[Discuss this guide on the CodeWorksLabs Forum](https://forum.codeworkslabs.dev/t/external_id/cwl-docs-brand-navigation-overview). Guide corrections are maintained in this documentation repository; forum replies are for discussion.
+
 Brand Navigation is independently maintained by CodeWorksLabs, not an official Discourse product. It adds navigation; it does not replace Discourse's login, topic controls or composer.
 
 [Install](./install/) · [Add links and menus](./configure/) · [Preview](./preview/)
