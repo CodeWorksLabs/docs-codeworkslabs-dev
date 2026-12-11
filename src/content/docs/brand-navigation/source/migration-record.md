@@ -46,16 +46,14 @@ Discourse's **Preview** control, and then opening Brand Navigation's settings in
 the preview context. Import and verify the bundle there before attaching Brand
 Navigation to a visitor-facing theme.
 
-The repository's `configurations/repeal-obbba.json` file is the first migration
-fixture. It was assembled from observed Brand Header, Dropdown Header, and
-Custom Header Links (icons) settings and is also useful for exercising larger
-menus, external destinations, icon-only links, and left/right sections.
+Use a configuration bundle exported from Brand Navigation for backup or
+migration. Configuration files from other components are not accepted directly.
 
-Import and export use the administration panel in your browser. A local checkout
-can validate a saved bundle without contacting a forum by running
-`pnpm bundle validate configurations/repeal-obbba.json`; this command does not
-import or export settings on a forum. Logo uploads remain a separate site-local
-step.
+Import and export use the administration panel in your browser. From a local component checkout,
+validate your downloaded `brand-navigation-settings.json` file with
+`pnpm bundle validate brand-navigation-settings.json`, or supply its actual path.
+This command does not import or export settings on a forum. Logo uploads remain
+a separate site-local step.
 
 ## From Brand Header
 
@@ -163,8 +161,9 @@ reverse.
 Use this procedure when a Brand Navigation update causes a regression and the
 site needs the previous known-working Brand Navigation release. It keeps the
 same Discourse component record so its settings and theme attachments can be
-preserved. This procedure is provisional: the project has not yet recorded the
-complete pin-and-return workflow on staging. Review the current evidence in
+preserved. This procedure remains provisional: a scoped RC5 pin-and-return check
+succeeded on the sandbox, but the complete supported-current-channel sequence
+and acceptance checks have not been recorded. Review the current evidence in
 [`TESTING.md`](/brand-navigation/source/testing-record/) and test the complete procedure on staging first.
 
 Prerequisites:

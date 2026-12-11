@@ -4,6 +4,12 @@ description: "Recorded issues, verification limits and unresolved behavior."
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/known-issues.md
 ---
 
+## RC6 preparation follow-up — December 11, 2026
+
+A legacy-import size regression is corrected in candidate [`c3cd496`](https://github.com/CodeWorksLabs/brand-navigation/commit/c3cd496e94afc2709f43cf1ca9550f53839cd45d): omitted Theme modes no longer add serialized fields during import or Appearance saves. Nine focused local checks passed, followed by the existing Configuration and Discourse Theme workflows. See the [follow-up record](/brand-navigation/source/testing-record/#rc6-import-correction-and-rollback-follow-up--december-11-2026) for exact evidence. Installed/manual acceptance of this replacement candidate remains incomplete: browser control was unavailable, and the sandbox was not updated from `82d1482`.
+
+The scoped RC5 rollback and return to `82d1482` succeeded with all settings and attachments preserved. See the [follow-up record](/brand-navigation/source/testing-record/#rc6-import-correction-and-rollback-follow-up--december-11-2026) for exact revisions and limits. This does not establish complete release acceptance. **E01 remains unresolved; RC6 is not published.** The earlier testing effort remains closed.
+
 ## RC6 candidate status — December 10, 2026
 
 Candidate [`82d1482`](https://github.com/CodeWorksLabs/brand-navigation/commit/82d14828622cf4b1e1d6a610e5891b73b5b4edef) passed the existing Configuration and Discourse Theme workflows. All four frontend lanes passed 50 tests, including the seven previously failing administrator checks after their fixtures were aligned with native observable settings. See the [current testing record](/brand-navigation/source/testing-record/#rc6-candidate-verification--december-10-2026).

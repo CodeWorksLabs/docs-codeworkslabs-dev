@@ -34,7 +34,7 @@ Bundles include your navigation and appearance settings, including menus, links,
 
 ## Individual icon colors (RC6)
 
-Bundles include each item’s normal and hover/focus color sources and custom hex values. Older bundles without these fields retain Theme colors when imported into RC6. Update an older destination component before importing a bundle containing individual icon-color fields. The bundle format remains version 1.
+Bundles include each item’s normal and hover/focus color sources and custom hex values. Older bundles without these fields retain Theme colors when imported into RC6. Missing color modes stay omitted during import, so preserving the previous appearance does not increase the serialized navigation size. Update an older destination component before importing a bundle containing individual icon-color fields. The bundle format remains version 1.
 
 ## File limits
 

@@ -3,6 +3,20 @@ title: "Testing record"
 description: "Exact compatibility, automated, and manual evidence for Brand Navigation."
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/source/testing-record.md
 ---
+## RC6 import correction and rollback follow-up — December 11, 2026
+
+The RC6 preparation source corrects a legacy-import edge case: adding explicit Theme modes could push an otherwise valid configuration over Discourse's 524,288-byte navigation limit. Imports now preserve omitted modes, which already inherit Theme colors. Genuinely oversized navigation remains rejected before a settings request.
+
+The existing boundary fixture reproduced the rejection before the correction. Nine focused local checks then passed, covering the accepted large legacy import, oversized rejection, inherited appearance, explicit color choices and older-copy compatibility. The correction is frozen in candidate [`c3cd496e94afc2709f43cf1ca9550f53839cd45d`](https://github.com/CodeWorksLabs/brand-navigation/commit/c3cd496e94afc2709f43cf1ca9550f53839cd45d), tree `890125a4ff8ab5b5cb680d38a904ae4100a86342`.
+
+The existing [Configuration workflow](https://github.com/CodeWorksLabs/brand-navigation/actions/runs/48840184746) passed 54 checks with no failures or skips and lint coverage of 21 files. The existing [Discourse Theme workflow](https://github.com/CodeWorksLabs/brand-navigation/actions/runs/48840185054) passed shared lint and all four backend, frontend and system lanes; four conditional jobs were skipped, not passed. Its PR merge `14437f30553533a9348b9fc6ec99de381e61a206` was confirmed to have the same candidate tree. Earlier CI results below remain attached to `82d1482`, not silently reassigned to the correction.
+
+A focused installed follow-up for `c3cd496` could not start because browser control timed out. No sandbox update or settings mutation was attempted. Installed/manual acceptance of this replacement candidate is therefore incomplete; the prior sandbox result below applies only to `82d1482`.
+
+A separate single sandbox rollback/return check on `82d1482` completed in 6 minutes 39 seconds. The same component was pinned to RC5 `c6997595bd55c7b814840352841c6979b3299fec`, then returned to `82d14828622cf4b1e1d6a610e5891b73b5b4edef` on `codex/rc6-social-icon-colors`. Both installed/remote revisions matched, with zero commits behind and no updater error. Every setting, activation state and Horizon-only attachment was preserved; no settings restore was needed. Both previews rendered, and the returned candidate's Resources submenu opened and closed with its icon colors restored. This establishes the scoped pin-and-return result, not full theme, mobile, screen-reader or supported-current-channel acceptance.
+
+**E01 remains unresolved.** RC6 remains in preparation. The earlier testing effort remains closed.
+
 ## RC6 candidate verification — December 10, 2026
 
 Candidate [`82d1482`](https://github.com/CodeWorksLabs/brand-navigation/commit/82d14828622cf4b1e1d6a610e5891b73b5b4edef) is not a published release. CI used PR merge `a8c714f096b91b98aed7dd09fc64864e8a440e84`, whose tree matches the candidate (`9d21ed96bf979f9cb2cde4222782907ddde6d8ab`).

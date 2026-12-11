@@ -145,10 +145,12 @@ the 1,000,000-byte file ceiling or with navigation data larger than Discourse's
 524,288-byte serialized object-setting limit, so every successful download
 remains eligible for re-import.
 
-An optional local command validates a saved bundle without contacting a forum:
+From a local component checkout, this optional command validates your exported
+`brand-navigation-settings.json` file without contacting a forum. Supply the
+file's actual path if it is saved elsewhere:
 
 ```text
-pnpm bundle validate configurations/repeal-obbba.json
+pnpm bundle validate brand-navigation-settings.json
 ```
 
 Import and export use the administration panel in your browser. The optional
