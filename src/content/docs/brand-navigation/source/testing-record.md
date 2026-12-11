@@ -3,6 +3,16 @@ title: "Testing record"
 description: "Exact compatibility, automated, and manual evidence for Brand Navigation."
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/source/testing-record.md
 ---
+## RC6 native-upgrade correction — December 11, 2026
+
+Current candidate [`91f89b5fb734937da895cf239447fdd020a9a883`](https://github.com/CodeWorksLabs/brand-navigation/commit/91f89b5fb734937da895cf239447fdd020a9a883), tree `b2f09a2af78dc1735e571f160b71e90e092afa7d`, adds the bounded native-upgrade correction after the import/Appearance correction in `c3cd496`. Native migration now returns the original settings map: omitted modes already inherit Theme, so near-limit navigation does not grow and explicit choices remain untouched. The product owner reports six focused migration/boundary checks passed; this docs publication did not independently rerun those product checks.
+
+[Configuration CI](https://github.com/CodeWorksLabs/brand-navigation/actions/runs/48844556939) passed 54 checks with no failures or skips and the 21-file lint-coverage guard. [Discourse Theme CI](https://github.com/CodeWorksLabs/brand-navigation/actions/runs/48844558022) passed shared lint and all four backend lanes. Each frontend lane passed 50 tests with zero failures/skips. System lanes passed 53 examples each on ESR, October and November, and 42 on development, with zero failures. Development ran Core `29cbfb3a1ff3943d248192a21b094ec9276c73bb`; the released target pins in the December 10 table below were unchanged. Four conditional jobs were skipped, not passed. PR merge `ad1d868c48b961177aa4a8fde76aaae16842dc92` has the same candidate tree. Workflow conclusions and tree identity were independently confirmed for this docs update; detailed lane counts were supplied from the product owner's CI-log inspection.
+
+The December 11, 2026 check of Discourse's [official version metadata](https://raw.githubusercontent.com/discourse/discourse/main/versions.json) and [release listing](https://releases.discourse.org/) matched the tested released targets to the supported latest patches: ESR 2026.7.7, 2026.10.3 and 2026.11.0. No older ESR overlap was active on that date. The 2026.12 line was unreleased development, not a substitute for a released target. This dated schedule comparison does not establish broader compatibility or manual acceptance.
+
+No live installation, upgrade or manual acceptance check of `91f89b5` was performed. The browser-control failure and the successful sandbox rollback/return described below concern earlier candidates and must not be presented as execution evidence for this replacement. **RC6 remains In preparation and unpublished; E01 remains unresolved.** CI and focused checks are evidence, not full release clearance. The earlier testing effort remains closed.
+
 ## RC6 import correction and rollback follow-up — December 11, 2026
 
 The RC6 preparation source corrects a legacy-import edge case: adding explicit Theme modes could push an otherwise valid configuration over Discourse's 524,288-byte navigation limit. Imports now preserve omitted modes, which already inherit Theme colors. Genuinely oversized navigation remains rejected before a settings request.

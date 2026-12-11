@@ -667,6 +667,8 @@ Select **Save icon colors** to apply these changes, or **Discard icon-color edit
 
 New items default to Social brand color for both states. Upgrading existing items and importing older bundles preserves their previous Theme appearance. Normal and hover/focus remain independent choices. Per-item colors override the shared icon colors; link text, backgrounds and submenu carets keep their existing styling. Brand and custom colors stay fixed across light and dark palettes.
 
+In the current RC6 preparation source, native upgrades leave existing setting values unchanged rather than inserting explicit Theme modes. Imports and Appearance saves also preserve omitted modes. This avoids expanding a valid near-limit navigation solely to retain its previous colors. RC6 remains unpublished; see the [current verification limits](/brand-navigation/source/testing-record/#rc6-native-upgrade-correction--december-11-2026) before planning an upgrade.
+
 Recognized brands are Bluesky, Discord, Facebook, GitHub, Instagram, Mastodon, Reddit, Twitch, X and YouTube. Other icons can use Theme or Custom.
 
 The navigation-item and submenu-item schemas use `icon_color_mode` and `icon_hover_color_mode` (`theme`, `brand`, `custom`), plus `icon_color` and `icon_hover_color` (blank or six-digit hex). Custom mode requires a valid color. These are item fields, not global settings.

@@ -36,6 +36,8 @@ Bundles include your navigation and appearance settings, including menus, links,
 
 Bundles include each item’s normal and hover/focus color sources and custom hex values. Older bundles without these fields retain Theme colors when imported into RC6. Missing color modes stay omitted during import, so preserving the previous appearance does not increase the serialized navigation size. Update an older destination component before importing a bundle containing individual icon-color fields. The bundle format remains version 1.
 
+The current RC6 preparation candidate also leaves omitted modes untouched during a native component upgrade. This source change has automated evidence, not a completed installed/manual acceptance check; see the [testing record](../source/testing-record/#rc6-native-upgrade-correction--december-11-2026).
+
 ## File limits
 
 Exports are limited to **1,000,000 bytes**, and serialized navigation data must remain within Discourse’s **524,288-byte** per-object setting limit. An export that would exceed either matching import boundary is refused.

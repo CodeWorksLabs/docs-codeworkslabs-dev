@@ -10,7 +10,7 @@ RC6 is not yet published; RC5 remains the current published prerelease.
 
 - **Individual icon colors:** choose Theme, Social brand color or Custom independently for normal and hover/focus states in the navigation bar and Discourse header.
 - **Appearance controls:** use per-icon color pickers or direct six-digit hex entry.
-- **Existing configurations:** upgrades and older bundle imports preserve Theme colors; new items default to recognized social-brand colors. Older bundle imports keep omitted color modes without increasing the saved navigation size.
+- **Existing configurations:** upgrades and older bundle imports preserve Theme colors; new items default to recognized social-brand colors. Older bundle imports, Appearance saves and native upgrades keep omitted color modes without increasing the saved navigation size. Installed/manual acceptance of the latest preparation candidate remains incomplete.
 
 See [known issues](/brand-navigation/known-issues/) for outstanding limitations.
 
