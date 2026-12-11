@@ -168,3 +168,12 @@ test("all allowlisted working-copy guides can be exported without changing sourc
   assert.equal(new Set(edition.documents.map((doc) => doc.externalId)).size, 24);
   assert.ok(edition.documents.every((doc) => doc.categoryId === 46 && doc.sourceCommit === "WORKING-COPY-PREVIEW"));
 });
+test("anonymous planning reads are paced too, without real-time waits in the test", async () => {
+  let clock = 1000;
+  const delays = [];
+  const api = apiClient({ origin, clockImpl: () => clock, waitImpl: async (ms) => { delays.push(ms); clock += ms; },
+    fetchImpl: async () => Response.json({ ok: true }) });
+  await api("GET", "/t/external_id/one.json");
+  await api("GET", "/t/external_id/two.json");
+  assert.deepEqual(delays, [1200]);
+});

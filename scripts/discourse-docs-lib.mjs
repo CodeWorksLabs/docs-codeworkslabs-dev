@@ -213,7 +213,7 @@ export function decide(document, remote) {
   } catch (error) { return { action: "conflict", reason: error.message }; }
 }
 
-export function apiClient({ origin, apiKey, username, fetchImpl = fetch, minimumIntervalMs = apiKey ? 1200 : 0 }) {
+export function apiClient({ origin, apiKey, username, fetchImpl = fetch, minimumIntervalMs = 1200, clockImpl = Date.now, waitImpl = wait }) {
   if (origin !== "https://forum.codeworkslabs.dev") throw new Error("Unapproved docs-sync forum target.");
   if (apiKey && !username) throw new Error("API key requires an explicit publisher username.");
   let nextRequestAt = 0;
@@ -225,8 +225,8 @@ export function apiClient({ origin, apiKey, username, fetchImpl = fetch, minimum
     const multipart = body instanceof FormData;
     if (body && !multipart) headers["Content-Type"] = "application/json";
     for (let redirects = 0; redirects < 4; redirects++) {
-      if (nextRequestAt > Date.now()) await wait(nextRequestAt - Date.now());
-      nextRequestAt = Date.now() + minimumIntervalMs;
+      if (nextRequestAt > clockImpl()) await waitImpl(nextRequestAt - clockImpl());
+      nextRequestAt = clockImpl() + minimumIntervalMs;
       const response = await fetchImpl(url, { method, headers, body: body ? (multipart ? body : JSON.stringify(body)) : undefined,
         redirect: "manual", signal: AbortSignal.timeout(30000) });
       if (method === "GET" && [301, 302, 303, 307, 308].includes(response.status)) {

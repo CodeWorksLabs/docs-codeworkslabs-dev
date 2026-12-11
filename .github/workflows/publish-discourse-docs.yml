@@ -36,6 +36,7 @@ jobs:
     outputs:
       fingerprint: ${{ steps.plan.outputs.fingerprint }}
       revision: ${{ steps.edition.outputs.revision }}
+      has_changes: ${{ steps.plan.outputs.has_changes }}
     steps:
       - name: Validate exact docs revision and deployment target
         id: edition
@@ -64,10 +65,11 @@ jobs:
           DOCS_REVISION: ${{ steps.edition.outputs.revision }}
         run: |
           node scripts/publish-discourse-docs.mjs --revision "$DOCS_REVISION" --remote --output "$RUNNER_TEMP/docs-sync-plan"
-          node --input-type=module -e 'import fs from "node:fs"; const plan=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/docs-sync-plan/plan.json","utf8")); fs.appendFileSync(process.env.GITHUB_OUTPUT,"fingerprint="+plan.fingerprint+"\n");'
+          node --input-type=module -e 'import fs from "node:fs";const p=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/docs-sync-plan/plan.json","utf8"));const changes=p.rows.filter(r=>r.action==="create"||r.action==="update").length;fs.appendFileSync(process.env.GITHUB_OUTPUT,"fingerprint="+p.fingerprint+"\nhas_changes="+(changes>0)+"\n");fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,"## CWL docs plan\n\nRevision: `"+p.sourceCommit+"`\n\n"+changes+" changed guides; "+p.rows.filter(r=>r.action==="unchanged").length+" unchanged.\n"+(changes?"Human approval is required before forum writes.\n":"No forum writes or approval required.\n"));'
 
   publish:
     needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.has_changes == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Configure this environment's reviewers and scoped secrets before enabling

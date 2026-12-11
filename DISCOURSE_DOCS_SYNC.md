@@ -74,7 +74,8 @@ The publisher uses topic reads (including raw first-post content), topic creatio
 native uploads and edits only; it needs no global-read, delete, category-management
 or API-key-management scope. Restrict its post-edit scope to the owned first-post
 IDs after their initial creation, and admit additional IDs when adding guides.
-Authenticated requests are paced at least 1.2 seconds apart. HTTP429 still stops
+All forum requests, including anonymous planning reads, are paced at least
+1.2 seconds apart. HTTP429 still stops
 the run rather than blindly retrying a write; rerun the read-only plan afterward.
 
 First make a read-only remote plan using a lowercase 40-character commit:
@@ -136,6 +137,7 @@ rules. Dispatch is a separate action after the approved docs edition is deployed
 Do not infer deployment from a successful build or pull a moving product branch.
 The dispatch inputs select the expected edition; the live receipt is checked
 independently before writes. Record the docs deployment separately. The protected
-environment still requires human approval before forum writes. No timed schedule,
+environment still requires human approval before forum writes. An unchanged plan
+skips that job entirely: no writes, no needless approval prompt. No timed schedule,
 PR/fork publication, or moving product-branch import is enabled. Phil explicitly
 authorized this ongoing post-deployment sync with approval on December 10, 2026.
