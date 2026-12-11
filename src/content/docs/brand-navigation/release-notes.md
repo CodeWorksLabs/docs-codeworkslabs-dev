@@ -1,18 +1,22 @@
 ---
 title: What's new
-description: What's new in Brand Navigation RC5 and earlier releases.
+description: What's new in Brand Navigation RC6 and earlier releases.
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/release-notes.md
 ---
 
-## v1.0.0-rc.6 — In preparation
+## v1.0.0-rc.6 — 2026-12-11
 
-RC6 is not yet published; RC5 remains the current published prerelease.
+RC6 is a published prerelease for real-world use and feedback before a stable release.
 
-- **Individual icon colors:** choose Theme, Social brand color or Custom independently for normal and hover/focus states in the navigation bar and Discourse header.
+[Read the RC6 release notes and download](https://github.com/CodeWorksLabs/brand-navigation/releases/tag/v1.0.0-rc.6).
+
+- **Individual icon colors:** choose Theme, Social brand color or Custom independently for normal and hover/focus states in the navigation bar, submenus and Discourse header.
 - **Appearance controls:** use per-icon color pickers or direct six-digit hex entry.
-- **Existing configurations:** upgrades and older bundle imports preserve Theme colors; new items default to recognized social-brand colors. Older bundle imports, Appearance saves and native upgrades keep omitted color modes without increasing the saved navigation size. Installed/manual acceptance of the latest preparation candidate remains incomplete.
+- **Existing configurations:** preserve the appearance and explicit choices of existing navigation; new items default to recognized social-brand colors.
+- **Near-limit settings:** older bundle imports, Appearance saves and native upgrades keep omitted color modes without adding unnecessary serialized fields.
+- **Administrator fields:** dropdowns, numeric fields, hex inputs and color pickers use more appropriate sizing and fit within the settings layout.
 
-See [known issues](/brand-navigation/known-issues/) for outstanding limitations.
+See [known issues](/brand-navigation/known-issues/) and the [testing record](/brand-navigation/source/testing-record/) for actual verification results and remaining limits.
 
 ## v1.0.0-rc.5 — 2026-10-22
 

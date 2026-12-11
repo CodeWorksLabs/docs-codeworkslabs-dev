@@ -55,9 +55,9 @@ validate your downloaded `brand-navigation-settings.json` file with
 This command does not import or export settings on a forum. Logo uploads remain
 a separate site-local step.
 
-### RC6 preparation: native settings upgrade
+### RC6: native settings upgrade
 
-Candidate `91f89b5` leaves existing settings unchanged during its native migration; omitted icon-color modes already inherit Theme colors. It does not expand serialized navigation merely to preserve that appearance. Automated migration/boundary checks and CI are recorded in the [testing record](/brand-navigation/source/testing-record/#rc6-native-upgrade-correction--december-11-2026). No installed/manual result for this candidate is claimed; the earlier sandbox pin-and-return below applies only to `82d1482`. RC6 is not yet published.
+RC6 leaves existing settings unchanged during its native migration; omitted icon-color modes already inherit Theme colors. It does not expand serialized navigation merely to preserve that appearance. Automated migration/boundary checks and CI ran on the preceding logic candidate `91f89b5`, followed by a scoped installed import/Appearance check. The published `abe9ff6` differs only in administrator sizing CSS and received a field-layout-only check, not a new functional suite. No first-ever settings migration, live near-limit import or complete final-candidate rollback sequence is claimed; the earlier pin-and-return below applies only to `82d1482`. See the [release testing record](/brand-navigation/source/testing-record/#rc6-published-prerelease--december-11-2026).
 
 ## From Brand Header
 

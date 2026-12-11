@@ -4,17 +4,28 @@ description: "Recorded issues, verification limits and unresolved behavior."
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/known-issues.md
 ---
 
-## RC6 preparation follow-up — December 11, 2026
+## RC6 published prerelease — December 11, 2026
 
-The current preparation candidate is [`91f89b5`](https://github.com/CodeWorksLabs/brand-navigation/commit/91f89b5fb734937da895cf239447fdd020a9a883). Its native migration leaves saved navigation unchanged instead of adding explicit Theme fields, avoiding serialized growth for near-limit legacy settings. This follows the earlier import/Appearance correction in `c3cd496`. Six focused local checks and the existing Configuration and Discourse Theme workflows passed for `91f89b5`; see the [current testing record](/brand-navigation/source/testing-record/#rc6-native-upgrade-correction--december-11-2026). These results do not establish installed/manual acceptance. The sandbox was not updated from `82d1482`, and no live `91f89b5` check is claimed.
+[RC6 is published](https://github.com/CodeWorksLabs/brand-navigation/releases/tag/v1.0.0-rc.6) from source [`abe9ff6`](https://github.com/CodeWorksLabs/brand-navigation/commit/abe9ff685059738a9596dcce32de4d1b991d169e). It is a prerelease, not a claim of universal compatibility or complete manual coverage.
 
-The scoped RC5 rollback and return to `82d1482` succeeded with all settings and attachments preserved. See the [follow-up record](/brand-navigation/source/testing-record/#rc6-import-correction-and-rollback-follow-up--december-11-2026) for exact revisions and limits. This does not establish complete release acceptance. **E01 remains unresolved; RC6 is not published.** The earlier testing effort remains closed.
+- **E01 remains a historical, unresolved color-display observation.** One later native background-color save/restore check on `91f89b5` showed immediate agreement between the native field and Appearance picker without reloading. E01 was not reproduced in that case; no universal closure or root-cause fix is claimed.
+- **Final CI was intentionally skipped.** The earlier `91f89b5` logic candidate passed the recorded CI matrix. Only administrator sizing CSS changed afterward; those results are not a green CI result for final `abe9ff6` or proof of its CSS lint/compilation.
+- **Installed checks are scoped.** Import/Appearance behavior was exercised on `91f89b5`; final `abe9ff6` was installed and checked for field layout in one 671×821 window. Settings, activation and theme attachment were preserved. Broad browser, phone, screen-reader, RTL and responsive coverage is not claimed.
+- **Lifecycle limits remain.** No first-ever RC5-to-RC6 settings migration, live near-limit import, fresh installation of the published artifact, or complete final-candidate rollback/return sequence was exercised. The earlier `82d1482` pin-and-return record is historical, not final-release execution.
 
-## RC6 candidate status — December 10, 2026
+See the [current release evidence](/brand-navigation/source/testing-record/#rc6-published-prerelease--december-11-2026). Missing coverage is not evidence of additional product bugs. The earlier testing effort remains closed.
+
+## Historical RC6 preparation follow-up — December 11, 2026
+
+Earlier candidate [`91f89b5`](https://github.com/CodeWorksLabs/brand-navigation/commit/91f89b5fb734937da895cf239447fdd020a9a883) introduced the no-growth native migration after the import/Appearance correction in `c3cd496`. Six focused local checks and the existing Configuration and Discourse Theme workflows passed. At that preparation checkpoint the sandbox still ran `82d1482`; the later installed results above supersede that evidence gap, not the identity of the earlier CI runs.
+
+The scoped RC5 rollback and return to `82d1482` succeeded with all settings and attachments preserved. See the [follow-up record](/brand-navigation/source/testing-record/#rc6-import-correction-and-rollback-follow-up--december-11-2026) for exact revisions and limits. This does not establish complete final-release lifecycle acceptance. **E01 remains unresolved.** The earlier testing effort remains closed.
+
+## Historical RC6 candidate status — December 10, 2026
 
 Candidate [`82d1482`](https://github.com/CodeWorksLabs/brand-navigation/commit/82d14828622cf4b1e1d6a610e5891b73b5b4edef) passed the existing Configuration and Discourse Theme workflows. All four frontend lanes passed 50 tests, including the seven previously failing administrator checks after their fixtures were aligned with native observable settings. See the [current testing record](/brand-navigation/source/testing-record/#rc6-candidate-verification--december-10-2026).
 
-**E01 remains unresolved.** This cycle does not establish full release acceptance or a completed rollback check. The earlier testing effort remains closed, and its unresolved execution-process issue is unchanged. RC6 is not yet published.
+**E01 remains unresolved.** That cycle did not establish full release acceptance or a completed rollback check. RC6 was unpublished at the time; current publication and later scoped evidence are recorded above. The earlier testing effort remains closed, and its unresolved execution-process issue is unchanged.
 
 ## October 22, 2026 disposition
 
