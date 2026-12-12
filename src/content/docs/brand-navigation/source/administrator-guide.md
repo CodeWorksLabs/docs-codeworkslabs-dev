@@ -665,6 +665,8 @@ In **Appearance → Individual icon colors**, choose a color source separately f
 
 Select **Save icon colors** to apply these changes, or **Discard icon-color edits** to abandon them. Save navigation-item edits before changing icon colors; if navigation changes while color edits are pending, discard those edits and start again.
 
+In the navigation-items object editor, the [post-RC6 Git update](/brand-navigation/release-notes/#post-rc6-git-updates) makes clearing **Icon color source** or **Icon hover/focus color source** choose **Theme** for that state. Normal and Hover/focus remain independent. Appearance's native selects have no clear button; choose Theme explicitly there. These later fixes do not replace the frozen RC6 release tag.
+
 New items default to Social brand color for both states. Upgrading existing items and importing older bundles preserves their previous Theme appearance. Normal and hover/focus remain independent choices. Per-item colors override the shared icon colors; link text, backgrounds and submenu carets keep their existing styling. Brand and custom colors stay fixed across light and dark palettes.
 
 In RC6, native upgrades leave existing setting values unchanged rather than inserting explicit Theme modes. Imports and Appearance saves also preserve omitted modes. This avoids expanding a valid near-limit navigation solely to retain its previous colors. RC6 is a published prerelease; see the [recorded results and verification limits](/brand-navigation/source/testing-record/#rc6-published-prerelease--december-11-2026) before planning an upgrade.
@@ -674,6 +676,10 @@ Recognized brands are Bluesky, Discord, Facebook, GitHub, Instagram, Mastodon, R
 The navigation-item and submenu-item schemas use `icon_color_mode` and `icon_hover_color_mode` (`theme`, `brand`, `custom`), plus `icon_color` and `icon_hover_color` (blank or six-digit hex). Custom mode requires a valid color. These are item fields, not global settings.
 
 ## Troubleshooting
+
+### Navigation save errors
+
+Read and correct the error before retrying. The later Git update brings a navigation-editor save error into view and focuses it; a visible error still means the save failed. If a request was interrupted, inspect persisted settings before resubmitting. Include exact component and Discourse commits in reports rather than relying only on the RC6 or `latest` label.
 
 ### Nothing appears
 

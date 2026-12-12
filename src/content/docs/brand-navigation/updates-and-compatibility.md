@@ -22,11 +22,15 @@ For the normal GitHub installation, leave **Git Branch** at its default and use 
 
 An explicit `main` selection forces that branch instead of automatic compatibility selection. A sandbox may deliberately follow the head of `main`, independently of release tags. A release tag identifies a fixed revision; it does not redefine `main` or the updater's latest revision.
 
+RC6 is a prerelease for installation and feedback, not stable 1.0. Its published tag remains at `abe9ff6`. Later Git updates include the color-source clearing and visible save-error fixes described in [What's new](../release-notes/#post-rc6-git-updates); these are not changes to the tagged download. Record the actual installed commit when reporting a result, even if the release label is still RC6.
+
 If you need a specific version for testing or recovery, use the version notes in [GitHub Releases](https://github.com/CodeWorksLabs/brand-navigation/releases). A downloaded ZIP is a fixed copy; reinstall or replace it to change versions.
 
 ## Compatibility
 
-Brand Navigation has recorded manual, automated, and native-update evidence across Discourse 2026.7 ESR, 2026.8, and 2026.9 installations. These records are evidence points—not a declared minimum version and not a claim that every feature was tested on every site.
+The recorded RC6 logic-candidate CI covers Discourse 2026.7.7 ESR, 2026.10.3, 2026.11.0 and an exact development commit. Older records also include 2026.8 and 2026.9 installations; those historical entries are not a recommendation to run an expired release. Final sizing CSS and later Git fixes have their own narrower evidence boundaries, not a newly claimed full CI matrix.
+
+Both post-RC6 fixes are available on `main` and the supported `d-compat/2026.7`, `d-compat/2026.10` and `d-compat/2026.11` branches. Discourse's compatible updater selection and your actual installed commit matter more than a shared release label. This is not a declared minimum version or a claim that every feature was tested on every site.
 
 See [Tested versions and known limitations](/brand-navigation/source/testing-record/) for the Discourse builds tested, what was checked and any checks still outstanding.
 

@@ -16,6 +16,16 @@ Select **Save Changes** in `navigation_items`, then refresh the forum or preview
 
 For new-tab behavior, **Target** `_blank` opens a new tab; `_self` uses the same tab. Save and refresh before testing either choice.
 
+## Navigation will not save
+
+Read the validation or save error and correct the reported problem before trying again. The [post-RC6 Git update](../release-notes/#post-rc6-git-updates) brings navigation-editor save errors into view and focuses them. This makes the failure easier to find; it does not mean the attempted changes were saved.
+
+If a request was interrupted, inspect the persisted settings before resubmitting. Include the exact component commit and Discourse version in a support report; the fixed RC6 download and a newer Git-installed component can differ.
+
+## Return an individual icon to Theme colors
+
+In **Appearance → Individual icon colors**, choose **Theme** for Normal, Hover/focus, or both, then select **Save icon colors**. Those native selects do not have a clear button. Separately, in the navigation-items object editor, the later Git update makes clearing **Icon color source** or **Icon hover/focus color source** select Theme for that state. It does not clear the other state's choice. The fixed RC6 tag predates that object-editor fix.
+
 ## Section does not move my header link
 
 **Section** controls left/right placement in the brand bar. For a link with **Surface** `site_header`, use **Site-header alignment**: `left` beside the logo or `right` before the header controls. Both positions precede Sign Up and Log In. Save and refresh.

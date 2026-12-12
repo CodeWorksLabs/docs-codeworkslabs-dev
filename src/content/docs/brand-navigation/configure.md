@@ -8,20 +8,26 @@ Open Brand Navigation under **Admin → Appearance → Themes & components**. Wo
 
 ## Settings screenshots
 
-Select either preview to open the full-size screenshot.
+Select a preview to open the full-size screenshot. These focused views were captured on CodeWorksLabs Forum on December 12, 2026 without changing its settings. The layout can vary with your Discourse version and theme.
 
 <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
   <figure style="margin: 0; flex: 1 1 14rem; max-width: 20rem;">
     <a href="/images/brand-navigation/brand-navigation-settings.png">
-      <img src="/images/brand-navigation/brand-navigation-settings.png" alt="Open the full Brand Navigation settings screenshot" width="736" height="9731" loading="lazy" style="display: block; width: 100%; height: 12rem; object-fit: cover; object-position: top; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;" />
+      <img src="/images/brand-navigation/brand-navigation-settings.png" alt="Brand Navigation placement and brand identity settings" width="735" height="551" loading="lazy" style="display: block; width: 100%; height: 12rem; object-fit: cover; object-position: top; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;" />
     </a>
-    <figcaption>Component settings, Appearance and configuration bundles</figcaption>
+    <figcaption>Placement and brand identity settings</figcaption>
   </figure>
   <figure style="margin: 0; flex: 1 1 14rem; max-width: 20rem;">
     <a href="/images/brand-navigation/brand-navigation-menu-editor.png">
-      <img src="/images/brand-navigation/brand-navigation-menu-editor.png" alt="Open the full navigation-items editor screenshot" width="736" height="1981" loading="lazy" style="display: block; width: 100%; height: 12rem; object-fit: cover; object-position: top; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;" />
+      <img src="/images/brand-navigation/brand-navigation-menu-editor.png" alt="Native navigation-items editor with a parent menu and submenu links" width="735" height="542" loading="lazy" style="display: block; width: 100%; height: 12rem; object-fit: cover; object-position: top; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;" />
     </a>
-    <figcaption>Navigation-items editor: menus, links and display options</figcaption>
+    <figcaption>Native editor: parent and submenu links</figcaption>
+  </figure>
+  <figure style="margin: 0; flex: 1 1 14rem; max-width: 20rem;">
+    <a href="/images/brand-navigation/brand-navigation-icon-colors.png">
+      <img src="/images/brand-navigation/brand-navigation-icon-colors.png" alt="Individual icon colors with independent normal and hover/focus sources" width="735" height="580" loading="lazy" style="display: block; width: 100%; height: 12rem; object-fit: cover; object-position: top; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;" />
+    </a>
+    <figcaption>Individual icon colors: normal and hover/focus</figcaption>
   </figure>
 </div>
 
@@ -36,6 +42,8 @@ Turn `show_brand` off if you want navigation without a separate brand area.
 Open **navigation_items**. The editor's **+ Menu item** button adds a top-level entry; **+ Submenu item** adds a link beneath one. The supplied configuration already contains examples, so edit an existing entry instead of adding a duplicate.
 
 Select an item and use **↑ Move up** or **↓ Move down** to change its order. Items in the same area (**Surface**) appear in the order listed; submenu items have their own order. Save, then refresh the forum.
+
+In the navigation-items editor, the [post-RC6 Git update](../release-notes/#post-rc6-git-updates) makes clearing **Icon color source** or **Icon hover/focus color source** select **Theme** for that state. Clearing one does not reset the other. This is the object editor's clear control, not a new clear button in Appearance's Individual icon colors panel.
 
 ### Add your first link
 
@@ -80,6 +88,8 @@ Select **Save icon colors** to apply these changes, or **Discard icon-color edit
 New items default to Social brand color for both states. Upgrading existing items and importing older bundles preserves their previous Theme appearance. Normal and hover/focus remain independent choices. Per-item colors override the shared icon colors; link text, backgrounds and submenu carets keep their existing styling. Brand and custom colors stay fixed across light and dark palettes.
 
 Recognized brands are Bluesky, Discord, Facebook, GitHub, Instagram, Mastodon, Reddit, Twitch, X and YouTube. Other icons can use Theme or Custom.
+
+If saving navigation fails, read the error before retrying. The later Git update brings the navigation editor's save error into view and focuses it; it does not turn a rejected save into a successful one. See [save-error troubleshooting](../troubleshooting/#navigation-will-not-save).
 
 ## Discourse header links and icons
 

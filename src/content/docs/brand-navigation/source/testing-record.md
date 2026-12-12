@@ -3,6 +3,14 @@ title: "Testing record"
 description: "Exact compatibility, automated, and manual evidence for Brand Navigation."
 editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/brand-navigation/source/testing-record.md
 ---
+## Post-RC6 source and rollout notes — December 12, 2026
+
+The published `v1.0.0-rc.6` tag remains `abe9ff6`. Later source commits [`7fde1a5`](https://github.com/CodeWorksLabs/brand-navigation/commit/7fde1a57d417d85c14812be2dcc0db846946bfc7) (clearing either navigation-items object-editor color source chooses Theme) and [`b7418b3`](https://github.com/CodeWorksLabs/brand-navigation/commit/b7418b3a8ba0574bd491a1cbe8200ce2d5da6540) (bring navigation save errors into view and focus) are separate Git follow-ups.
+
+Both fixes are available on `main`, `d-compat/2026.10` and `d-compat/2026.11` at `b7418b3`, and on `d-compat/2026.7` at [`7afc016`](https://github.com/CodeWorksLabs/brand-navigation/commit/7afc0169f0c16a26429abe1a1e21b64b676df456). Those branch snapshots share source tree `fcd8f882c975cfebb1045a5ad4c9f932690a2d83`.
+
+Earlier dated execution evidence below remains attached to the source actually exercised. These later Git commits do not change the tagged artifact or establish a new CI matrix, complete rollout coverage, or stable 1.0 acceptance.
+
 ## RC6 published prerelease — December 11, 2026
 
 [Version `v1.0.0-rc.6`](https://github.com/CodeWorksLabs/brand-navigation/releases/tag/v1.0.0-rc.6) was published as a GitHub prerelease on December 11, 2026 from [`abe9ff685059738a9596dcce32de4d1b991d169e`](https://github.com/CodeWorksLabs/brand-navigation/commit/abe9ff685059738a9596dcce32de4d1b991d169e), tree `cb318a5c49ec898fb2512718714eaf1df8c8fef2`. The annotated tag points to that source. This record distinguishes actual execution from unverified coverage; publication does not turn missing evidence into a pass.

@@ -18,6 +18,15 @@ RC6 is a published prerelease for real-world use and feedback before a stable re
 
 See [known issues](/brand-navigation/known-issues/) and the [testing record](/brand-navigation/source/testing-record/) for actual verification results and remaining limits.
 
+## Post-RC6 Git updates
+
+These fixes are available through the repository's Git update branches, after the published RC6 tag:
+
+- **Clearing an object-editor color source:** clearing Icon color source or Icon hover/focus color source in the navigation-items editor selects Theme for that state ([`7fde1a5`](https://github.com/CodeWorksLabs/brand-navigation/commit/7fde1a57d417d85c14812be2dcc0db846946bfc7)).
+- **Visible save errors:** navigation-editor save errors are brought into view and focused so you can read the problem before retrying ([`b7418b3`](https://github.com/CodeWorksLabs/brand-navigation/commit/b7418b3a8ba0574bd491a1cbe8200ce2d5da6540)).
+
+Both fixes are available on the supported compatibility branches as well as main. The `v1.0.0-rc.6` tag still identifies `abe9ff6`; its downloaded artifact has not been replaced. Brand Navigation remains a prerelease for installation and feedback, not stable 1.0. See [versions and updates](../updates-and-compatibility/) before choosing a fixed tag or a compatible Git update.
+
 ## v1.0.0-rc.5 — 2026-10-22
 
 RC5 was published on 2026-10-22 as a GitHub prerelease.

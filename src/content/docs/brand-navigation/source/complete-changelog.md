@@ -7,6 +7,29 @@ Brand Navigation follows [Semantic Versioning](https://semver.org/). Git tags
 and matching GitHub Releases identify published versions; Discourse continues
 to discover component updates from commits on the installed remote branch.
 
+## RC6 follow-up Git updates
+
+- Clearing Icon color source or Icon hover/focus color source in the
+  navigation-items object editor selects Theme for that state
+  ([`7fde1a5`](https://github.com/CodeWorksLabs/brand-navigation/commit/7fde1a57d417d85c14812be2dcc0db846946bfc7)).
+- Bring navigation-editor save errors into view and focus them
+  ([`b7418b3`](https://github.com/CodeWorksLabs/brand-navigation/commit/b7418b3a8ba0574bd491a1cbe8200ce2d5da6540)).
+- These are later Git updates on main and the maintained compatibility branches;
+  the published RC6 tag and downloaded artifact still identify `abe9ff6`.
+
+## 1.0.0-rc.6 - 2026-12-11
+
+- Add independent Theme, Social brand color and Custom icon colors for normal
+  and hover/focus states in the brand bar, submenus and Discourse header.
+- Add per-icon Appearance pickers and direct hex entry; preserve existing
+  configurations while new items default to recognized social-brand colors.
+- Preserve omitted Theme modes during imports, Appearance saves and native
+  upgrades without unnecessary growth of near-limit settings.
+- Improve administrator dropdown, numeric, hex and color-picker field sizing.
+- Publish as a prerelease for installation and feedback, not stable 1.0. See the
+  [testing record](/brand-navigation/source/testing-record/) for actual results
+  and the limits of the final CSS-only/layout check and later Git follow-ups.
+
 ## 1.0.0-rc.5 - 2026-10-22
 
 - Submit only explicitly edited Appearance colors and reconcile successful

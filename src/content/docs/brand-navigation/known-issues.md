@@ -8,12 +8,19 @@ editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/c
 
 [RC6 is published](https://github.com/CodeWorksLabs/brand-navigation/releases/tag/v1.0.0-rc.6) from source [`abe9ff6`](https://github.com/CodeWorksLabs/brand-navigation/commit/abe9ff685059738a9596dcce32de4d1b991d169e). It is a prerelease, not a claim of universal compatibility or complete manual coverage.
 
-- **E01 remains a historical, unresolved color-display observation.** One later native background-color save/restore check on `91f89b5` showed immediate agreement between the native field and Appearance picker without reloading. E01 was not reproduced in that case; no universal closure or root-cause fix is claimed.
 - **Final CI was intentionally skipped.** The earlier `91f89b5` logic candidate passed the recorded CI matrix. Only administrator sizing CSS changed afterward; those results are not a green CI result for final `abe9ff6` or proof of its CSS lint/compilation.
 - **Installed checks are scoped.** Import/Appearance behavior was exercised on `91f89b5`; final `abe9ff6` was installed and checked for field layout in one 671×821 window. Settings, activation and theme attachment were preserved. Broad browser, phone, screen-reader, RTL and responsive coverage is not claimed.
 - **Lifecycle limits remain.** No first-ever RC5-to-RC6 settings migration, live near-limit import, fresh installation of the published artifact, or complete final-candidate rollback/return sequence was exercised. The earlier `82d1482` pin-and-return record is historical, not final-release execution.
 
+Historical note: E01's color-display observation was not reproduced in the later focused native-color save/restore check on `91f89b5`. Its cause is unconfirmed; this is not a newly reproduced RC6 defect or a claim of universal closure.
+
 See the [current release evidence](/brand-navigation/source/testing-record/#rc6-published-prerelease--december-11-2026). Missing coverage is not evidence of additional product bugs. The earlier testing effort remains closed.
+
+## Later Git updates and native admin layout
+
+The [post-RC6 Git fixes](../release-notes/#post-rc6-git-updates) address clearing an individual icon-color source and finding navigation save errors. They are newer than the unchanged RC6 tag. Their availability must not be read as a new full compatibility or lifecycle test result.
+
+Separately, older Discourse core `35a73da150` contains a native theme-admin label-width conflict. Discourse fixed that rule in [`528ec060`](https://github.com/discourse/discourse/commit/528ec06011e447ba7dfd6d9b902eebb2eede0625). Newer core can still show the same `2026.12.0-latest` version label, so compare commit identities. This is a core layout correction, not a Brand Navigation workaround or an E01 explanation.
 
 ## Historical RC6 preparation follow-up — December 11, 2026
 
