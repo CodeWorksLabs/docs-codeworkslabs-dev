@@ -62,6 +62,7 @@ export default defineConfig({
               items: [
                 { label: "Overview", slug: "brand-navigation" },
                 { label: "Preview", slug: "brand-navigation/preview" },
+                { label: "Settings screenshots", slug: "brand-navigation/screenshots" },
                 { label: "Install", slug: "brand-navigation/install" },
                 { label: "Add links, menus and colors", slug: "brand-navigation/configure" },
                 { label: "Back up or move settings", slug: "brand-navigation/configuration-bundles" },

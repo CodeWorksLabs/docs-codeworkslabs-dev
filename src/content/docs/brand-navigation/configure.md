@@ -8,23 +8,23 @@ Open Brand Navigation under **Admin → Appearance → Themes & components**. Wo
 
 ## Settings screenshots
 
-Select a preview to open the full-size screenshot. These focused views were captured on CodeWorksLabs Forum on December 12, 2026 without changing its settings. The layout can vary with your Discourse version and theme.
+Select a preview to view the full-size screenshot in the [screenshot gallery](../screenshots/), with documentation navigation and return links. These focused views were captured on CodeWorksLabs Forum on December 12, 2026 without changing its settings. The layout can vary with your Discourse version and theme.
 
 <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
   <figure style="margin: 0; flex: 1 1 14rem; max-width: 20rem;">
-    <a href="/images/brand-navigation/brand-navigation-settings.png">
+    <a href="/brand-navigation/screenshots/#placement-and-brand-identity">
       <img src="/images/brand-navigation/brand-navigation-settings.png" alt="Brand Navigation placement and brand identity settings" width="735" height="551" loading="lazy" style="display: block; width: 100%; height: 12rem; object-fit: cover; object-position: top; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;" />
     </a>
     <figcaption>Placement and brand identity settings</figcaption>
   </figure>
   <figure style="margin: 0; flex: 1 1 14rem; max-width: 20rem;">
-    <a href="/images/brand-navigation/brand-navigation-menu-editor.png">
+    <a href="/brand-navigation/screenshots/#navigation-items-editor">
       <img src="/images/brand-navigation/brand-navigation-menu-editor.png" alt="Native navigation-items editor with a parent menu and submenu links" width="735" height="542" loading="lazy" style="display: block; width: 100%; height: 12rem; object-fit: cover; object-position: top; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;" />
     </a>
     <figcaption>Native editor: parent and submenu links</figcaption>
   </figure>
   <figure style="margin: 0; flex: 1 1 14rem; max-width: 20rem;">
-    <a href="/images/brand-navigation/brand-navigation-icon-colors.png">
+    <a href="/brand-navigation/screenshots/#individual-icon-colors">
       <img src="/images/brand-navigation/brand-navigation-icon-colors.png" alt="Individual icon colors with independent normal and hover/focus sources" width="735" height="580" loading="lazy" style="display: block; width: 100%; height: 12rem; object-fit: cover; object-position: top; border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem;" />
     </a>
     <figcaption>Individual icon colors: normal and hover/focus</figcaption>
