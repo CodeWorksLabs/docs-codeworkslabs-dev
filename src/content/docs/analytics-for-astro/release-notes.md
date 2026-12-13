@@ -1,7 +1,7 @@
 ---
 title: Release notes
 description: Changes and upgrade notes for Analytics for Astro.
-editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/CHANGELOG.md
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/release-notes.md
 ---
 
 ## 0.2.0 — December 2, 2026

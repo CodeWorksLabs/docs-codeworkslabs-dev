@@ -1,7 +1,7 @@
 ---
 title: Custom events
 description: Track button clicks and other actions, and understand each provider result.
-editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/events.md
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/events.md
 ---
 
 Use custom events to measure actions a pageview does not explain: a signup, a

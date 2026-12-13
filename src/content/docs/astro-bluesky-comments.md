@@ -1,7 +1,7 @@
 ---
 title: Bluesky Comments for Astro
 description: Connect published Astro pages to Bluesky discussions automatically and keep replies current.
-editUrl: false
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/astro-bluesky-comments.md
 ---
 
 Configure the integration once, then publish your articles normally. The intended
@@ -9,8 +9,8 @@ workflow creates and connects a Bluesky discussion for each eligible page, reuse
 that discussion on later releases, and refreshes replies in the visitor's browser.
 
 > **Experimental automation preview:** These guides describe the implemented local
-> candidate and its intended operation. Real-account end-to-end testing is planned
-> for **22 November 2026**; instructions may change after that test. There is no
+> candidate and its intended operation. Completion of the real-account trial
+> originally planned for **22 November 2026** has not been confirmed. There is no
 > public npm release. See [Versions and availability](/astro-bluesky-comments/availability/).
 
 ## How it should work

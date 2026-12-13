@@ -1,7 +1,7 @@
 ---
 title: Versions and availability
 description: Check package availability, supported versions and upgrade steps.
-editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/versioning-and-releases.md
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/versioning-and-releases.md
 ---
 
 ## Current availability
@@ -89,5 +89,8 @@ tag explicitly rather than relying on a default.
 After publication, compare the registry's package integrity with the qualified
 tarball, confirm the distribution tags, and test a clean registry installation.
 For 0.2.0, `latest` must point to `0.2.0`; the older `rc` tag can continue to
-identify RC.1. Publish the matching GitHub Release and update the documentation
-from the released source commit before rolling the package out to sites.
+identify RC.1. Publish the matching GitHub Release and propose matching public-guide
+and release-note updates in the
+[CWL docs repository](https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/tree/main/src/content/docs/analytics-for-astro)
+before rolling the package out to sites. Do not re-import product documentation
+over the maintained guides.

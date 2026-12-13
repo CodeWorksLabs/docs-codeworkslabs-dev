@@ -22,6 +22,13 @@ for (const [route, sourcePath] of [
   ["analytics-trial/", "src/content/docs/analytics-trial.mdx"],
   ["analytics-trial/next/", "src/content/docs/analytics-trial/next.md"],
   ["brand-navigation/", "src/content/docs/brand-navigation/index.md"],
+  ["astro-bluesky-comments/", "src/content/docs/astro-bluesky-comments.md"],
+  ["astro-bluesky-comments/availability/", "src/content/docs/astro-bluesky-comments/availability.md"],
+  ["astro-bluesky-comments/configuration/", "src/content/docs/astro-bluesky-comments/configuration.md"],
+  ["astro-bluesky-comments/getting-started/", "src/content/docs/astro-bluesky-comments/getting-started.md"],
+  ["astro-bluesky-comments/operator-guide/", "src/content/docs/astro-bluesky-comments/operator-guide.md"],
+  ["astro-bluesky-comments/starlight/", "src/content/docs/astro-bluesky-comments/starlight.md"],
+  ["astro-bluesky-comments/troubleshooting/", "src/content/docs/astro-bluesky-comments/troubleshooting.md"],
 ]) {
   test(`${route} edits the exact local docs source`, async () => {
     assert.deepEqual(editLinks(await builtPage(route)), [docsEditBase + sourcePath]);
@@ -53,7 +60,6 @@ for (const [slug, upstreamPath] of [
 for (const route of [
   "",
   "astro-analytics/",
-  "astro-bluesky-comments/",
 ]) {
   test(`${route || "/"} keeps editing disabled by frontmatter`, async () => {
     assert.deepEqual(editLinks(await builtPage(route)), []);
@@ -61,23 +67,23 @@ for (const route of [
 }
 
 for (const [slug, sourcePath] of [
-  ["", "docs/README.md"],
-  ["getting-started", "docs/getting-started.md"],
-  ["configuration", "docs/configuration.md"],
-  ["api-reference", "docs/api-reference.md"],
-  ["events", "docs/events.md"],
-  ["verification-and-troubleshooting", "docs/verification-and-troubleshooting.md"],
-  ["starlight", "docs/starlight.md"],
-  ["runtime-and-safety", "docs/runtime-and-safety.md"],
-  ["development", "docs/development.md"],
-  ["versioning-and-releases", "docs/versioning-and-releases.md"],
-  ["build-updates", "docs/build-updates.md"],
-  ["release-notes", "CHANGELOG.md"],
+  ["", "index.md"],
+  ["getting-started", "getting-started.md"],
+  ["configuration", "configuration.md"],
+  ["api-reference", "api-reference.md"],
+  ["events", "events.md"],
+  ["verification-and-troubleshooting", "verification-and-troubleshooting.md"],
+  ["starlight", "starlight.md"],
+  ["runtime-and-safety", "runtime-and-safety.md"],
+  ["development", "development.md"],
+  ["versioning-and-releases", "versioning-and-releases.md"],
+  ["build-updates", "build-updates.md"],
+  ["release-notes", "release-notes.md"],
 ]) {
   const route = `analytics-for-astro/${slug ? `${slug}/` : ""}`;
-  test(`${route} edits its exact upstream Analytics source`, async () => {
+  test(`${route} edits its exact local Analytics source`, async () => {
     assert.deepEqual(editLinks(await builtPage(route)), [
-      `https://github.com/CodeWorksLabs/astro-analytics/edit/main/${sourcePath}`,
+      `${docsEditBase}src/content/docs/analytics-for-astro/${sourcePath}`,
     ]);
   });
 }

@@ -1,7 +1,7 @@
 ---
 title: Analytics for Astro
 description: Configure privacy-conscious, multi-provider analytics for Astro and Starlight.
-editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/README.md
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/index.md
 ---
 
 Connect your Astro website to Fathom, Plausible, Google Analytics 4, Matomo or

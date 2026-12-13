@@ -1,7 +1,7 @@
 ---
 title: Verify tracking and troubleshoot
 description: Provider evidence, GA4 pageview ownership, Plausible goals and missing-event diagnosis.
-editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/verification-and-troubleshooting.md
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/verification-and-troubleshooting.md
 ---
 
 A working installation should show the pages you visit and the custom events

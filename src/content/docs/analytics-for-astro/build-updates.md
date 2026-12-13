@@ -1,7 +1,7 @@
 ---
 title: Build updates
 description: Refresh stable Analytics, check compatibility and reproduce a saved lockfile.
-editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/build-updates.md
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/build-updates.md
 ---
 
 Opt in once in the consumer site's package.json:

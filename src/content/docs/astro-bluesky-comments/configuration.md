@@ -1,11 +1,12 @@
 ---
 title: Configuration reference
 description: Configure automatic publication, page eligibility, live refresh and explicit snapshot alternatives.
-editUrl: false
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/astro-bluesky-comments/configuration.md
 ---
 
 > **Preview reference:** Settings below match the local automation candidate.
-> Real-account setup is planned for validation on **22 November 2026**.
+> Results of the real-account setup trial originally planned for **22 November 2026**
+> have not been confirmed.
 
 ## Automatic integration
 

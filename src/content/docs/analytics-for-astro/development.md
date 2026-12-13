@@ -1,7 +1,7 @@
 ---
 title: Contributing and testing
 description: Set up a checkout, run tests and try your changes in a website.
-editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/development.md
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/development.md
 ---
 
 Use this guide to work on the package itself. To add it to a website, follow
@@ -40,8 +40,12 @@ ranges has been exercised.
 | `src/events.ts` | Browser event, readiness and consent helpers |
 | `src/runtime.ts` | Shared browser behavior and provider adapters |
 | `src/starlight/` | Starlight wrapper |
-| `docs/` | User and contributor guides |
+| `docs/` | Historical guide inputs; maintain public guides in the CWL docs repository |
 | `test/` | Source tests and supporting fixtures |
+
+Propose public-guide corrections in the
+[CWL docs repository](https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/tree/main/src/content/docs/analytics-for-astro).
+The product repository's historical guide inputs are not a second authoring master.
 
 ## Try a change in a real site
 

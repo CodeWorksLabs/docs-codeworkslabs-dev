@@ -1,7 +1,7 @@
 ---
 title: Pageviews and privacy
 description: Understand pageviews, add consent controls and exclude sensitive URLs.
-editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/runtime-and-safety.md
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/runtime-and-safety.md
 ---
 
 This guide explains when tracking starts, how to connect a consent interface,

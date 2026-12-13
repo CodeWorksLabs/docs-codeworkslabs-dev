@@ -8,11 +8,23 @@ const sourceRef = "4ec87326317e46cd8e1b0f5059762f1336f8ca00";
 const expectedCommit = "4ec87326317e46cd8e1b0f5059762f1336f8ca00";
 const expectedVersion = "0.2.0";
 const editBaseUrl = "https://github.com/CodeWorksLabs/astro-analytics/edit/main/";
+const maintainedEditBaseUrl = "https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/";
 const rootArgument = process.argv[2] === "--root" ? process.argv[3] : undefined;
 if (process.argv[2] === "--root" && !rootArgument) throw new Error("Verification root is required.");
 const siteRoot = rootArgument ?? process.cwd();
 const suppliedSourceRoot = rootArgument ? undefined : process.argv[2];
 const sourceManifestPath = join(siteRoot, "analytics-docs-source.json");
+const currentManifest = JSON.parse(readFileSync(sourceManifestPath, "utf8"));
+const maintained = currentManifest.maintenanceMode === "docs-repository";
+if (currentManifest.maintenanceMode !== undefined && !maintained) {
+  throw new Error("Analytics documentation maintenance mode is invalid.");
+}
+if (maintained && currentManifest.authoringRepository !== "CodeWorksLabs/docs-codeworkslabs-dev") {
+  throw new Error("Analytics documentation authoring repository is invalid.");
+}
+if (maintained && suppliedSourceRoot) {
+  throw new Error("Analytics guides are maintained in the CWL docs repository; product re-import requires separately authorized source reconciliation.");
+}
 const expectedPagePaths = [
   "src/content/docs/analytics-for-astro/index.md",
   "src/content/docs/analytics-for-astro/getting-started.md",
@@ -44,7 +56,7 @@ const expectedSourcePaths = [
 const targetRoot = join(siteRoot, "src", "content", "docs", "analytics-for-astro");
 
 if (!suppliedSourceRoot) {
-  const manifest = JSON.parse(readFileSync(sourceManifestPath, "utf8"));
+  const manifest = currentManifest;
   if (manifest.repository !== "CodeWorksLabs/astro-analytics" ||
       manifest.ref !== sourceRef || manifest.commit !== expectedCommit ||
       manifest.version !== expectedVersion || !Array.isArray(manifest.files) ||
@@ -66,14 +78,19 @@ if (!suppliedSourceRoot) {
     }
     const content = readFileSync(join(siteRoot, file.path));
     const sha256 = createHash("sha256").update(content).digest("hex");
-    if (sha256 !== file.sha256) throw new Error(`Analytics documentation drift: ${file.path}`);
+    if (!maintained && sha256 !== file.sha256) throw new Error(`Analytics documentation drift: ${file.path}`);
     const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/u.exec(content.toString("utf8"));
     const editFields = frontmatter?.[1].split(/\r?\n/u).filter((line) => /^\s*editUrl\s*:/u.test(line)) ?? [];
-    if (editFields.length !== 1 || editFields[0] !== `editUrl: ${editBaseUrl}${expectedSourcePaths[index]}`) {
+    const editUrl = maintained
+      ? `${maintainedEditBaseUrl}${expectedPagePaths[index]}`
+      : `${editBaseUrl}${expectedSourcePaths[index]}`;
+    if (editFields.length !== 1 || editFields[0] !== `editUrl: ${editUrl}`) {
       throw new Error(`Analytics documentation edit URL is invalid: ${file.path}`);
     }
   }
-  console.log(`Verified ${manifest.files.length} Analytics for Astro pages from ${sourceRef}.`);
+  console.log(maintained
+    ? `Verified ${manifest.files.length} maintained Analytics for Astro guides; historical import ${sourceRef}.`
+    : `Verified ${manifest.files.length} Analytics for Astro pages from ${sourceRef}.`);
   process.exit(0);
 }
 

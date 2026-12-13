@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "sync:astro-analytics": "node scripts/sync-analytics-for-astro-docs.mjs",
+    "verify:astro-analytics": "node scripts/sync-analytics-for-astro-docs.mjs",
     "test:astro-analytics-docs": "node --test tests/analytics-docs-pipeline.test.mjs",
     "sync:brand-navigation": "node scripts/sync-brand-navigation-docs.mjs",
     "verify:brand-navigation": "node scripts/verify-brand-navigation-docs.mjs",
@@ -15,7 +16,7 @@
     "docs:forum": "node scripts/publish-discourse-docs.mjs",
     "dev": "astro dev",
     "check": "astro check",
-    "prebuild": "npm run verify:brand-navigation",
+    "prebuild": "npm run verify:astro-analytics && npm run verify:brand-navigation",
     "build": "astro build",
     "postbuild": "node scripts/write-docs-edition.mjs",
     "preview": "astro preview",

@@ -164,9 +164,18 @@ test("403/429 are not treated as missing topics or retried writes", async () => 
 });
 test("all allowlisted working-copy guides can be exported without changing source", async () => {
   const edition = await buildEdition({ root: process.cwd(), preview: true });
-  assert.equal(edition.documents.length, 24);
-  assert.equal(new Set(edition.documents.map((doc) => doc.externalId)).size, 24);
-  assert.ok(edition.documents.every((doc) => doc.categoryId === 46 && doc.sourceCommit === "WORKING-COPY-PREVIEW"));
+  assert.equal(edition.documents.length, 43);
+  assert.equal(new Set(edition.documents.map((doc) => doc.externalId)).size, 43);
+  for (const [collectionId, categoryId, count] of [
+    ["brand-navigation", 46, 24],
+    ["analytics-for-astro", 41, 12],
+    ["bluesky-comments-for-astro", 50, 7],
+  ]) {
+    const documents = edition.documents.filter((doc) => doc.externalId.startsWith(`cwl-docs-${collectionId}-`));
+    assert.equal(documents.length, count);
+    assert.ok(documents.every((doc) => doc.categoryId === categoryId));
+  }
+  assert.ok(edition.documents.every((doc) => doc.sourceCommit === "WORKING-COPY-PREVIEW" && !doc.oversized));
 });
 test("anonymous planning reads are paced too, without real-time waits in the test", async () => {
   let clock = 1000;

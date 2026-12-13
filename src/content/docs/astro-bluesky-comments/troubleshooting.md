@@ -1,13 +1,13 @@
 ---
 title: Verify and troubleshoot
 description: Verify automatic posting, thread reuse and live reply updates, and recover without duplicate discussions.
-editUrl: false
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/astro-bluesky-comments/troubleshooting.md
 ---
 
-> **Preview acceptance:** The checklist below is for the real-account trial
-> planned for **22 November 2026**. Local fixture results are recorded in
+> **Preview acceptance:** The checklist below covers the real-account trial
+> originally planned for **22 November 2026**. Local fixture results are recorded in
 > [availability](/astro-bluesky-comments/availability/); the account trial has
-> not yet been reported as passed.
+> not been confirmed as completed or passed.
 
 ## Planned account trial
 

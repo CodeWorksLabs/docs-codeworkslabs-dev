@@ -1,19 +1,21 @@
 ---
 title: Versions and availability
-description: Distinguish the automation preview, recorded local verification and the planned real-account trial.
-editUrl: false
+description: Distinguish the automation preview, recorded local verification and unconfirmed real-account trial results.
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/astro-bluesky-comments/availability.md
 ---
 
 ## Current status
 
-As checked against the product source on **21 November 2026**,
+As checked against the local product source on **12 December 2026**,
 `@codeworkslabs/astro-bluesky-comments` remains an experimental private
 candidate, version `0.0.0`, with `private: true`. There is no public npm release.
 The current automation candidate is `ABC-20261119-AUTOMATION-R1`.
 
 These guides describe how that candidate is intended to operate after one-time
-setup. They are provisional ahead of the **22 November 2026** real-account
-end-to-end trial and will be adjusted to match its results.
+setup. The real-account end-to-end trial was originally planned for
+**22 November 2026**, but its completion and results have not been confirmed.
+These guides remain provisional until that validation is recorded. The public
+npm registry returned no published package when checked on **12 December 2026**.
 
 ## Implemented and still to verify
 

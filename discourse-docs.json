@@ -35,6 +35,39 @@
         { "id": "provenance", "path": "brand-navigation/source/provenance.md" },
         { "id": "security-policy", "path": "brand-navigation/source/security-policy.md" }
       ]
+    },
+    {
+      "id": "analytics-for-astro",
+      "categoryId": 41,
+      "titlePrefix": "Analytics for Astro",
+      "documents": [
+        { "id": "overview", "path": "analytics-for-astro/index.md", "title": "Overview" },
+        { "id": "getting-started", "path": "analytics-for-astro/getting-started.md" },
+        { "id": "configuration", "path": "analytics-for-astro/configuration.md" },
+        { "id": "api-reference", "path": "analytics-for-astro/api-reference.md" },
+        { "id": "events", "path": "analytics-for-astro/events.md" },
+        { "id": "troubleshooting", "path": "analytics-for-astro/verification-and-troubleshooting.md" },
+        { "id": "starlight", "path": "analytics-for-astro/starlight.md" },
+        { "id": "runtime-and-safety", "path": "analytics-for-astro/runtime-and-safety.md" },
+        { "id": "development", "path": "analytics-for-astro/development.md" },
+        { "id": "versioning-and-releases", "path": "analytics-for-astro/versioning-and-releases.md" },
+        { "id": "build-updates", "path": "analytics-for-astro/build-updates.md" },
+        { "id": "release-notes", "path": "analytics-for-astro/release-notes.md" }
+      ]
+    },
+    {
+      "id": "bluesky-comments-for-astro",
+      "categoryId": 50,
+      "titlePrefix": "Bluesky Comments for Astro",
+      "documents": [
+        { "id": "overview", "path": "astro-bluesky-comments.md", "title": "Overview" },
+        { "id": "getting-started", "path": "astro-bluesky-comments/getting-started.md" },
+        { "id": "operator-guide", "path": "astro-bluesky-comments/operator-guide.md" },
+        { "id": "configuration", "path": "astro-bluesky-comments/configuration.md" },
+        { "id": "starlight", "path": "astro-bluesky-comments/starlight.md" },
+        { "id": "troubleshooting", "path": "astro-bluesky-comments/troubleshooting.md" },
+        { "id": "availability", "path": "astro-bluesky-comments/availability.md" }
+      ]
     }
   ]
 }

@@ -1,14 +1,15 @@
 ---
 title: Getting started
 description: Install the preview once and connect the automated discussion workflow to an Astro release.
-editUrl: false
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/astro-bluesky-comments/getting-started.md
 ---
 
 This is the intended one-time setup for automatic discussions. For documentation
 sites, also follow [Starlight integration](/astro-bluesky-comments/starlight/).
 
 > **Preview instructions:** The local candidate is implemented; real-account
-> validation is planned for **22 November 2026**. Hosting and account setup remain
+> validation originally planned for **22 November 2026** remains unconfirmed.
+> Hosting and account setup remain
 > to be qualified. See [availability](/astro-bluesky-comments/availability/).
 
 ## Before you begin

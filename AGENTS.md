@@ -10,6 +10,37 @@ This repository owns the source for `docs.codeworkslabs.dev` and nothing outside
 - Preserve the exact public ownership wording: `© 2026 CodeWorksLabs, a WebSynergetics property.`
 - Public repository access does not grant rights to artwork unless a file explicitly says otherwise.
 
+## Bluesky Comments public documentation
+
+Phil approved this repository as the sole authoring source for Bluesky Comments
+public guides on 2026-12-08. Maintain `src/content/docs/astro-bluesky-comments.md`
+and the six guides under `src/content/docs/astro-bluesky-comments/` here.
+Keep each page's Edit page link pointed at its exact file in this repository.
+Product maintainers propose public documentation changes here; product code and
+internal working records remain in the product repository.
+
+The product repository's former `docs/site/` copies are historical handoff inputs,
+not a second editable master or a future import source. Do not synchronize them
+over these guides. Preserve historical provenance without treating old page hashes
+as constraints on current authoring. Ordinary builds must not fetch product docs.
+This ownership decision does not enable forum synchronization or authorize a
+commit, push, deployment, product installation, or account posting.
+
+## Analytics for Astro public documentation
+
+This repository is the sole authoring source for the twelve public guides under
+`src/content/docs/analytics-for-astro/`. Edit page links must point at those exact
+files here. Product maintainers propose public guide changes in this repository;
+the product repository retains product code and historical documentation inputs.
+
+`analytics-docs-source.json` records `maintenanceMode: docs-repository`. Its
+release identity and hashes preserve the historical 0.2.0 import, not constraints
+on maintained guide bodies. Retain that provenance. Ordinary verification and
+builds check membership, provenance identity and Edit links offline and read-only.
+The legacy importer rejects product-source arguments in maintained mode; do not
+disable that guard or import over current guides without Phil's separately scoped
+source-reconciliation authorization. Ownership does not authorize forum writes.
+
 ## Brand Navigation public documentation
 
 This repository is the sole authoring source for Brand Navigation public guides

@@ -1,14 +1,15 @@
 ---
 title: Starlight integration
 description: Configure the automatic footer once so eligible documentation pages receive Bluesky discussions.
-editUrl: false
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/astro-bluesky-comments/starlight.md
 ---
 
 Use the automation integration and automatic Starlight footer to connect ordinary
 documentation pages without assigning a post reference to each page.
 
 > **Experimental preview:** The local Starlight build is verified; real-account
-> end-to-end testing is planned for **22 November 2026**. Setup may change.
+> end-to-end trial results remain unconfirmed. The trial was originally planned
+> for **22 November 2026**; setup may change after account validation.
 
 ## 1. Complete the common setup
 

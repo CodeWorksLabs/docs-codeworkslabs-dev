@@ -67,9 +67,9 @@ test("verifier rejects extra, missing, tampered, reordered, mismatched, and malf
     (root) => unlink(path.join(root, generatedDirectory, "events.md")),
     /generated page set is invalid/,
   ));
-  await t.test("tampered generated page", () => expectRejected(
+  await t.test("missing guide frontmatter", () => expectRejected(
     (root) => writeFile(path.join(root, generatedDirectory, "events.md"), "# Tampered\n"),
-    /documentation drift/,
+    /documentation edit URL is invalid/,
   ));
   await t.test("reordered manifest members", () => expectRejected(async (root) => {
     const manifestPath = path.join(root, manifestName);
@@ -97,27 +97,93 @@ test("fixture contains exactly the twelve generated files claimed by the manifes
   assert.deepEqual(names, claimed);
 });
 
-test("every generated page declares its canonical upstream Edit page URL", async () => {
-  for (const [filename, sourcePath] of [
-    ["index.md", "docs/README.md"],
-    ["getting-started.md", "docs/getting-started.md"],
-    ["configuration.md", "docs/configuration.md"],
-    ["api-reference.md", "docs/api-reference.md"],
-    ["events.md", "docs/events.md"],
-    ["verification-and-troubleshooting.md", "docs/verification-and-troubleshooting.md"],
-    ["starlight.md", "docs/starlight.md"],
-    ["runtime-and-safety.md", "docs/runtime-and-safety.md"],
-    ["development.md", "docs/development.md"],
-    ["versioning-and-releases.md", "docs/versioning-and-releases.md"],
-    ["build-updates.md", "docs/build-updates.md"],
-    ["release-notes.md", "CHANGELOG.md"],
-  ]) {
+test("every maintained page declares its exact CWL Edit page URL", async () => {
+  const manifest = JSON.parse(await readFile(path.join(siteRoot, manifestName), "utf8"));
+  assert.equal(manifest.maintenanceMode, "docs-repository");
+  assert.equal(manifest.authoringRepository, "CodeWorksLabs/docs-codeworkslabs-dev");
+  for (const { path: sourcePath } of manifest.files) {
+    const filename = path.basename(sourcePath);
     const page = await readFile(path.join(siteRoot, generatedDirectory, filename), "utf8");
     const header = /^---\n([\s\S]*?)\n---\n/u.exec(page);
     assert.ok(header, filename);
     assert.deepEqual(header[1].split("\n").filter((line) => /^\s*editUrl\s*:/u.test(line)), [
-      `editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/${sourcePath}`,
+      `editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/${sourcePath}`,
     ], filename);
+  }
+});
+
+test("maintained body edits do not rewrite or invalidate historical import hashes", async () => {
+  const root = await fixture();
+  try {
+    const manifestPath = path.join(root, manifestName);
+    const before = await readFile(manifestPath, "utf8");
+    const pagePath = path.join(root, generatedDirectory, "events.md");
+    const updated = `${await readFile(pagePath, "utf8")}\n## Maintained clarification\n\nA docs-repository wording change.\n`;
+    await writeFile(pagePath, updated);
+    const result = verify(root);
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+    assert.equal(await readFile(manifestPath, "utf8"), before);
+    assert.equal(await readFile(pagePath, "utf8"), updated);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("maintained mode rejects product imports before changing any guide", async () => {
+  const root = await fixture();
+  try {
+    const manifest = JSON.parse(await readFile(path.join(root, manifestName), "utf8"));
+    const paths = [manifestName, ...manifest.files.map(({ path: filePath }) => filePath)];
+    const before = await Promise.all(paths.map(async (file) => hash(await readFile(path.join(root, file)))));
+    const result = spawnSync(process.execPath, [verifier, "unused-product-checkout"], { cwd: root, encoding: "utf8" });
+    assert.notEqual(result.status, 0);
+    assert.match(`${result.stdout}\n${result.stderr}`, /product re-import requires separately authorized source reconciliation/);
+    assert.deepEqual(await Promise.all(paths.map(async (file) => hash(await readFile(path.join(root, file))))), before);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("maintained mode rejects unknown mode and authoring identities", async (t) => {
+  for (const [field, value, pattern] of [
+    ["maintenanceMode", "another-master", /maintenance mode is invalid/],
+    ["authoringRepository", "CodeWorksLabs/astro-analytics", /authoring repository is invalid/],
+  ]) {
+    await t.test(field, () => expectRejected(async (root) => {
+      const manifestPath = path.join(root, manifestName);
+      const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+      manifest[field] = value;
+      await writeFile(manifestPath, JSON.stringify(manifest));
+    }, pattern));
+  }
+});
+
+test("legacy import mode still rejects body drift against its manifest", async () => {
+  const root = await fixture();
+  try {
+    const manifestPath = path.join(root, manifestName);
+    const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
+    delete manifest.maintenanceMode;
+    delete manifest.authoringRepository;
+    for (const file of manifest.files) {
+      const filename = path.basename(file.path);
+      const sourcePath = filename === "index.md" ? "docs/README.md"
+        : filename === "release-notes.md" ? "CHANGELOG.md" : `docs/${filename}`;
+      const pagePath = path.join(root, file.path);
+      const page = (await readFile(pagePath, "utf8")).replace(/^editUrl: .*$/mu,
+        `editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/${sourcePath}`);
+      await writeFile(pagePath, page);
+      file.sha256 = hash(page);
+    }
+    await writeFile(manifestPath, JSON.stringify(manifest));
+    assert.equal(verify(root).status, 0);
+    const pagePath = path.join(root, generatedDirectory, "events.md");
+    await writeFile(pagePath, `${await readFile(pagePath, "utf8")}\nUnapproved legacy drift.\n`);
+    const result = verify(root);
+    assert.notEqual(result.status, 0);
+    assert.match(`${result.stdout}\n${result.stderr}`, /documentation drift/);
+  } finally {
+    await rm(root, { recursive: true, force: true });
   }
 });
 
@@ -125,10 +191,10 @@ test("verifier rejects wrong edit destinations even with matching manifest hashe
   for (const [name, replacement] of [
     ["disabled editing", "editUrl: false"],
     ["wrong repository", "editUrl: https://github.com/CodeWorksLabs/brand-navigation/edit/main/docs/README.md"],
-    ["wrong source filename", "editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/index.md"],
-    ["pinned non-editable source view", "editUrl: https://github.com/CodeWorksLabs/astro-analytics/blob/main/docs/README.md"],
+    ["wrong source filename", "editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/overview.md"],
+    ["pinned non-editable source view", "editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/blob/main/src/content/docs/analytics-for-astro/index.md"],
     ["missing edit field", ""],
-    ["duplicate edit field", "editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/README.md\neditUrl: false"],
+    ["duplicate edit field", "editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/index.md\neditUrl: false"],
   ]) {
     await t.test(name, () => expectRejected(async (root) => {
       const pagePath = path.join(root, generatedDirectory, "index.md");

@@ -1,7 +1,7 @@
 ---
 title: Starlight integration
 description: Add Analytics for Astro through Starlight's plugin interface.
-editUrl: https://github.com/CodeWorksLabs/astro-analytics/edit/main/docs/starlight.md
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/analytics-for-astro/starlight.md
 ---
 
 Add analytics to a Starlight documentation site through its `plugins` array.

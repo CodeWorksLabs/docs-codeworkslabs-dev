@@ -1,4 +1,7 @@
 {
+  "maintenanceMode": "docs-repository",
+  "authoringRepository": "CodeWorksLabs/docs-codeworkslabs-dev",
+  "provenanceNote": "The release identity and file hashes below describe the historical product import, not constraints on maintained guide bodies.",
   "repository": "CodeWorksLabs/astro-analytics",
   "ref": "4ec87326317e46cd8e1b0f5059762f1336f8ca00",
   "commit": "4ec87326317e46cd8e1b0f5059762f1336f8ca00",

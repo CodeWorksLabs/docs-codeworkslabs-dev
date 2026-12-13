@@ -10,7 +10,7 @@ Cloudflare Worker configuration name: `docs-codeworkslabs-dev`
 ```sh
 npm ci
 npm audit --omit=dev
-npm run sync:astro-analytics
+npm run verify:astro-analytics
 npm run test:astro-analytics-docs
 npm run test:brand-navigation
 npm run check
@@ -25,11 +25,9 @@ The dry run does not publish. Deployment is deliberately separate and requires e
 `test:edit-links` checks the built HTML, so run it after `build`. Local pages
 inherit the docs repository edit URL. Explicit page `editUrl` overrides and
 `editUrl: false` remain authoritative for pages which deliberately disable editing.
-The Analytics exporter emits ordinary Starlight `editUrl` frontmatter pointing
-to each page's canonical source in `CodeWorksLabs/astro-analytics` on `main`.
-The landing page edits `docs/README.md`; release notes edit `CHANGELOG.md`.
-Imported content remains pinned to the manifest's release commit; Edit page
-targets the maintained branch so changes can be proposed for the next release.
+Analytics guides use ordinary Starlight `editUrl` frontmatter pointing at their
+exact maintained files in this repository. The manifest's product commit and
+imported hashes preserve release provenance; they do not freeze later guide text.
 
 ## Public documentation ownership
 
@@ -42,15 +40,34 @@ independent authoring locations.
 - **Brand Navigation:** maintain public guides in this repository under
   `src/content/docs/brand-navigation/`, including the formerly imported source
   records. Their pinned source notices record historical provenance.
-- **Analytics for Astro:** maintain the product's `docs/` guides and
-  `CHANGELOG.md` in `CodeWorksLabs/astro-analytics`. This site's exported pages
-  remain commit-pinned generated copies; use their upstream Edit page links.
+- **Bluesky Comments:** maintain the overview at
+  `src/content/docs/astro-bluesky-comments.md` and the six guides under
+  `src/content/docs/astro-bluesky-comments/` here. Their Edit page links point
+  to these exact files. Product maintainers propose public wording changes here.
+  Former product-repository `docs/site/` copies are historical handoff inputs;
+  do not edit them as parallel masters or import them over maintained guides.
+  Historical import hashes describe the old handoff, not future page contents.
+- **Analytics for Astro:** maintain all twelve public guides under
+  `src/content/docs/analytics-for-astro/` here. Historical product `docs/` and
+  changelog inputs are not a parallel authoring master or routine import source.
+  Product code and its implementation changelog remain in the product repository.
 - **Site-owned pages:** maintain the homepage, landing and trial pages here.
 
 Normal builds use this repository's self-contained committed inputs. Product
 updates do not authorize fetching newer documentation during a build. Retain
 the existing approval and release boundaries. Public-doc ownership does not
 enable Discourse publication or change product/account behavior.
+
+## Analytics maintained guides and historical import
+
+`npm run verify:astro-analytics` checks all twelve committed guide paths, manifest
+identity and exact Edit links offline without changing files. Normal builds run
+it before the Brand Navigation provenance check. Maintained guide bodies may
+change without rewriting historical import hashes. The old
+`npm run sync:astro-analytics` name remains a compatibility alias for the same
+read-only verification; passing a product source checkout is rejected while
+maintained mode is enabled. A future re-import requires separately approved
+source reconciliation, not an ordinary product release or build.
 
 ## Brand Navigation maintained guides and import provenance
 

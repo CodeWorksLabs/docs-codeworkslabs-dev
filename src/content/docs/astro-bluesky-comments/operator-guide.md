@@ -1,7 +1,7 @@
 ---
 title: Operator guide
 description: Publish normally while the integration creates discussions and refreshes public replies.
-editUrl: false
+editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/content/docs/astro-bluesky-comments/operator-guide.md
 ---
 
 After one-time setup, your routine jobs are publishing articles and moderating
@@ -9,7 +9,8 @@ the discussion. The release workflow should create and connect eligible pages'
 Bluesky posts; visitors' browsers should keep replies current.
 
 > **Experimental workflow:** This describes the intended operation of the local
-> automation candidate. Real-account testing is planned for **22 November 2026**.
+> automation candidate. Results of the real-account trial originally planned for
+> **22 November 2026** have not been confirmed.
 
 ## Publish an article
 
