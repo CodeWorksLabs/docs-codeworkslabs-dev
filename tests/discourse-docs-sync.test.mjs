@@ -63,6 +63,28 @@ test("commit and target configuration do not accept moving refs or other forums"
   assert.throws(() => apiClient({ origin: "https://example.com" }));
   assert.throws(() => validateConfig({ schemaVersion: 1 }));
 });
+
+test("external IDs accept 50 characters and reject overlong IDs before export", () => {
+  const configFor = (collectionId, documentId) => ({
+    schemaVersion: 1,
+    repository: "CodeWorksLabs/docs-codeworkslabs-dev",
+    docsOrigin: "https://docs.codeworkslabs.dev",
+    forumOrigin: origin,
+    maxPostCharacters: 100000,
+    collections: [{ id: collectionId, categoryId: 41, titlePrefix: "Guide",
+      documents: [{ id: documentId, path: "guide.md" }] }],
+  });
+  const prefix = "cwl-docs-x-";
+  assert.doesNotThrow(() => validateConfig(configFor("x", "a".repeat(50 - prefix.length))));
+  assert.throws(() => validateConfig(configFor("x", "a".repeat(51 - prefix.length))), /50-character/u);
+  for (const [collection, id] of [
+    ["analytics-for-astro", "versioning-and-releases"],
+    ["bluesky-comments-for-astro", "getting-started"],
+    ["bluesky-comments-for-astro", "troubleshooting"],
+  ]) {
+    assert.throws(() => validateConfig(configFor(collection, id)), /50-character/u);
+  }
+});
 test("new, unchanged and updated docs retain stable identity", () => {
   const before = document(), after = document("Changed guide");
   assert.equal(decide(before, null).action, "create");

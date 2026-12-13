@@ -32,6 +32,7 @@ export function validateConfig(config) {
     categories.add(collection.categoryId);
     for (const doc of collection.documents) {
       const externalId = `cwl-docs-${collection.id}-${identifier(doc.id)}`;
+      if (externalId.length > 50) throw new Error(`External ID exceeds Discourse's 50-character limit: ${externalId}`);
       if (ids.has(externalId) || typeof doc.path !== "string" || !/^[a-z0-9/-]+\.md$/u.test(doc.path) ||
           doc.path.split("/").includes("..") || doc.path.startsWith("/") || paths.has(doc.path)) throw new Error("Invalid or repeated document path/ID.");
       if (doc.title !== undefined && (typeof doc.title !== "string" || !doc.title.trim())) throw new Error("Invalid document title override.");

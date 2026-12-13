@@ -50,7 +50,7 @@
         { "id": "starlight", "path": "analytics-for-astro/starlight.md" },
         { "id": "runtime-and-safety", "path": "analytics-for-astro/runtime-and-safety.md" },
         { "id": "development", "path": "analytics-for-astro/development.md" },
-        { "id": "versioning-and-releases", "path": "analytics-for-astro/versioning-and-releases.md" },
+        { "id": "versions", "path": "analytics-for-astro/versioning-and-releases.md" },
         { "id": "build-updates", "path": "analytics-for-astro/build-updates.md" },
         { "id": "release-notes", "path": "analytics-for-astro/release-notes.md" }
       ]
@@ -61,11 +61,11 @@
       "titlePrefix": "Bluesky Comments for Astro",
       "documents": [
         { "id": "overview", "path": "astro-bluesky-comments.md", "title": "Overview" },
-        { "id": "getting-started", "path": "astro-bluesky-comments/getting-started.md" },
+        { "id": "start", "path": "astro-bluesky-comments/getting-started.md" },
         { "id": "operator-guide", "path": "astro-bluesky-comments/operator-guide.md" },
         { "id": "configuration", "path": "astro-bluesky-comments/configuration.md" },
         { "id": "starlight", "path": "astro-bluesky-comments/starlight.md" },
-        { "id": "troubleshooting", "path": "astro-bluesky-comments/troubleshooting.md" },
+        { "id": "troubleshoot", "path": "astro-bluesky-comments/troubleshooting.md" },
         { "id": "availability", "path": "astro-bluesky-comments/availability.md" }
       ]
     }
