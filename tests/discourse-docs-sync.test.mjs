@@ -198,6 +198,10 @@ test("all allowlisted working-copy guides can be exported without changing sourc
     assert.ok(documents.every((doc) => doc.categoryId === categoryId));
   }
   assert.ok(edition.documents.every((doc) => doc.sourceCommit === "WORKING-COPY-PREVIEW" && !doc.oversized));
+  const releaseNotes = edition.documents.find((doc) => doc.externalId === "cwl-docs-analytics-for-astro-release-notes");
+  assert.ok(releaseNotes.raw.includes("## 0.1.0 — October 30, 2026"));
+  assert.ok(releaseNotes.raw.includes("## 0.1.0-rc.1 — October 30, 2026"));
+  assert.ok(!releaseNotes.raw.includes("\u00e2\u20ac\u201d"), "Release notes must not export a mojibake em dash.");
 });
 test("anonymous planning reads are paced too, without real-time waits in the test", async () => {
   let clock = 1000;

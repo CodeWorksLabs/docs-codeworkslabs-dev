@@ -1,9 +1,8 @@
 # CWL documentation → Discourse
 
-Status: staged rollout; live enablement and pilot acceptance are recorded in
-the operational handoff, separately from this implementation. Brand Navigation is the first
-collection; other products use the same publisher when their source ownership
-and explicit category/document mapping have been reconciled.
+Guide sync is live for Brand Navigation (24 guides, Documentation46), Analytics
+for Astro (12 guides, Documentation41), and Bluesky Comments for Astro (7 guides,
+Documentation50). Forum sidebar navigation is maintained manually.
 
 ## Ownership and identity
 
@@ -105,6 +104,14 @@ of every Git commit as a separate forum revision. API errors stop the operation;
 are not automatically retried. If interrupted, rerun a dry run to discover work
 already completed through stable external IDs. Earlier successful writes are
 not rolled back automatically; replies and topic history remain untouched.
+
+## Manual sidebar maintenance
+
+Guide sync does not create, reorder, relabel or remove Documentation sidebar
+entries. When guide membership or navigation changes, use core’s visual editor
+to align the forum sidebar manually with the docs site. Replies do not reorder
+this curated navigation. No custom sidebar plugin, endpoint or additional API
+permission is used.
 
 ## Rollback and recovery
 

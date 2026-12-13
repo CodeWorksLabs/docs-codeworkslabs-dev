@@ -13,7 +13,7 @@ editUrl: https://github.com/CodeWorksLabs/docs-codeworkslabs-dev/edit/main/src/c
 This page records changes to Analytics for Astro. For installation and current
 availability, see [Versions and availability](/analytics-for-astro/versioning-and-releases/).
 
-## 0.1.0 â€” October 30, 2026
+## 0.1.0 — October 30, 2026
 
 The first stable release supports Fathom, Plausible, Google Analytics 4, Matomo
 and Umami on Astro and Starlight sites, individually or together.
@@ -40,7 +40,7 @@ choice storage remain the site's responsibility; events are not queued or retrie
 See [Getting started](/analytics-for-astro/getting-started/) and
 [Versions and availability](/analytics-for-astro/versioning-and-releases/).
 
-## 0.1.0-rc.1 â€” October 30, 2026
+## 0.1.0-rc.1 — October 30, 2026
 
 The first release candidate brings the five provider integrations together with
 complete setup, consent, custom-event and troubleshooting guides. It is ready
